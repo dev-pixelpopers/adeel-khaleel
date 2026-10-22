@@ -16,7 +16,7 @@ export default function SurgeryPage() {
         title="Surgery"
         description="Precision surgical care for complex spine conditions, delivered with a focus on minimally invasive technique and long-term recovery."
       />
-      <AdvancedSpineSection />
+      <AdvancedSpineSection standalone />
       <SurgicalApproachSection />
       <SurgicalProcessSection />
       <SurgeryTrustSection />

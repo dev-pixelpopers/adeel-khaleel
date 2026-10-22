@@ -313,7 +313,7 @@ export default function Services() {
             <div className="relative w-full flex flex-col lg:flex-row items-center justify-between mb-[150px]">
               <div className="w-full lg:w-1/2 flex flex-col justify-center pr-0 lg:pr-8 z-10">
                 {/* Numbers horizontal track */}
-                <div className="overflow-hidden w-[140px] sm:w-[160px] md:w-[180px] min-[900px]:w-[250px] lg:w-[200px] xl:w-[250px] 3xl:w-[210px]">
+                <div className="overflow-hidden w-[140px] sm:w-[160px] md:w-[180px] min-[900px]:w-[250px] lg:w-[200px] xl:w-[250px] 3xl:w-[210px] mt-[4%]">
                   <div ref={numbersWrapperRef} className="flex flex-row w-full h-full">
                     {servicesData.map((item, index) => (
                       <div key={index} className="w-full h-full shrink-0">
