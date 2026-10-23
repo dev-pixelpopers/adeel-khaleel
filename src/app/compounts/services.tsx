@@ -117,7 +117,7 @@ export default function Services() {
           trigger: outerContainerRef.current,
           start: "top top",
           end: `bottom bottom`,
-          scrub: 1.2,
+          scrub: 1,
         },
       });
 
@@ -201,7 +201,7 @@ export default function Services() {
         // Hold each service card in view so the user can read the content comfortably
         tl.to({}, { duration: 0.8 });
       }
-
+      tl.to({}, { duration: 1 });
       // 1. After all service cards finish, slide ReclaimLifeSection overlay up to cover the viewport
       // if (reclaimWrapperRef.current) {
       //   tl.to(
