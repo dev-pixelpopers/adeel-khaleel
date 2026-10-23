@@ -5,6 +5,7 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import AdvancedSpineSection from "./advancedspinesection";
 import Header from "./Header";
+import { usePreloader } from "./Preloader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +17,8 @@ export default function Banner() {
   const rightTextRef = useRef<HTMLDivElement>(null);
   const mainBannerImage = useRef<HTMLDivElement>(null);
   const ellipseRef = useRef<HTMLImageElement>(null);
+  const introTlRef = useRef<gsap.core.Timeline | null>(null);
+  const { isComplete: isPreloaderComplete } = usePreloader();
 
   useGSAP(
     () => {
@@ -27,7 +30,7 @@ export default function Banner() {
         opacity: 0,
       });
 
-      gsap.set(leftTextRef.current, {
+      gsap.set([leftTextRef.current, rightTextRef.current], {
         opacity: 0,
         xPercent: 21,
       });
@@ -90,6 +93,16 @@ export default function Banner() {
           ">"
         )
         .to(
+          rightTextRef.current,
+          {
+            opacity: 1,
+            xPercent: 0,
+            duration: 1,
+            ease: "power3.out",
+          },
+          "<"
+        )
+        .to(
           mainBannerImage.current,
           {
             clipPath: "inset(0% 0% 0% 0%)",
@@ -99,22 +112,15 @@ export default function Banner() {
           "<"
         )
         .to(
-          rightTextRef.current,
+          headerEl,
           {
             opacity: 1,
+            yPercent: 0,
             duration: 1,
-            ease: "power3.out",
-          }
+            ease: "power2.out",
+          },
+          "<"
         )
-        .to(
-        headerEl,
-        {
-          opacity: 1,
-          yPercent: 0,
-          duration: 1,
-          ease: "power2.out",
-        }
-      )
       // Hold phase so user can read the completed hero banner before it slides up
       // .to({}, { duration: 1.5 })
       // // 6. Slide Banner section UP out of view to reveal AdvancedSpineSection
@@ -179,54 +185,64 @@ export default function Banner() {
       //     ease: "power2.out",
       //   }
       // )
-        // .to(
-        //   sectionRef.current,
-        //   {
-        //     yPercent: -100,
-        //     duration: 3,
-        //     ease: "power2.out",
-        //   }
-        // )
-        // .to(
-        //   headerEl,
-        //   {
-        //     yPercent: -100,
-        //     opacity: 0,
-        //     ease: "none",
-        //   },
-        //   "<"
-        // );
+      // .to(
+      //   sectionRef.current,
+      //   {
+      //     yPercent: -100,
+      //     duration: 3,
+      //     ease: "power2.out",
+      //   }
+      // )
+      // .to(
+      //   headerEl,
+      //   {
+      //     yPercent: -100,
+      //     opacity: 0,
+      //     ease: "none",
+      //   },
+      //   "<"
+      // );
+
+      introTlRef.current = tl;
+    },
+    { scope: bannerRef }
+  );
+
+  // Only start the intro once the preloader has finished
+  useGSAP(
+    () => {
+      if (!isPreloaderComplete || !bannerRef.current) return;
 
       ScrollTrigger.create({
         trigger: bannerRef.current,
         start: "top 99%",
         onEnter: () => {
-          tl.play();
+          introTlRef.current?.play();
         },
       });
     },
-    { scope: bannerRef }
+    { dependencies: [isPreloaderComplete], scope: bannerRef }
   );
 
   return (
     /* Outer container defines the 200vh scroll track */
     <div ref={bannerRef} className="relative w-full min-h-[200vh]">
-      
+
       {/* SECTION 2 (REVEALED): Locked to top of viewport behind Section 1 */}
       <AdvancedSpineSection />
 
       {/* SECTION 1 (BANNER): Sits on top (z-10) and pulls up over Section 2 initially */}
-      <section 
-       ref={sectionRef}
+      <section
+        ref={sectionRef}
         className="relative z-10 w-full h-dvh lg:h-dvh bg-cover bg-center bg-no-repeat overflow-hidden flex items-end justify-center xl:px-[60px] 2xl:px-[120px] -mt-[100vh]"
         style={{ backgroundImage: "url('/banner-bg.jpg')" }}
       >
         <div className="absolute top-0 left-0 flex justify-center w-full">
 
           <img ref={ellipseRef}
-            src="/banner-ellipse.png" 
+            src="/banner-ellipse.png"
             alt="Ellipse"
-            className="object-contain w-[50%] lg:w-auto lg:scale-50" 
+            className="object-contain w-[50%] lg:w-auto lg:scale-50"
           />
         </div>
 

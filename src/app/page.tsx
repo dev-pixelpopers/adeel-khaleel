@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image";
-import Preloader from "./compounts/Preloader";
 import Banner from "./compounts/banner";
 import AdvancedSpineSection from "./compounts/advancedspinesection";
 import ServicesAndReclaimSection from "./compounts/ServicesAndReclaimSection";
@@ -51,7 +50,6 @@ export default function Home() {
 
   return (
     <>
-      {/* <Preloader /> */}
       <Header />
       {/* {!videoPassed && (
         <VideoBanner
@@ -60,12 +58,10 @@ export default function Home() {
           }}
         />
       )} */}
-
       <div className="relative">
-
         <div ref={bannerStartRef} className="relative">
           <Banner />
-        </div> 
+        </div>
         {/* <AdvancedSpineSection /> */}
       </div>
       <Services />
