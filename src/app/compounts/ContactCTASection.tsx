@@ -22,8 +22,8 @@ const infoItems = [
   },
   {
     label: "Address",
-    value: "11000 Frisco Street, Suite 200, Frisco, Texas 75033",
-    href: "https://maps.app.goo.gl/TEEWTt6GZkBRXZWv5",
+    value: "9559 Dallas Pkwy, Frisco, TX 75033",
+    href: "https://www.google.com/maps/search/?api=1&query=9559+Dallas+Pkwy+Frisco+TX+75033",
     icon: (
       <>
         <path
@@ -153,7 +153,7 @@ export default function ContactCTASection() {
         >
           <iframe
             title="Mohammed Khaleel, MD location"
-            src="https://www.google.com/maps?q=Mohammed+Khaleel+MD+11000+Frisco+Street+Suite+200+Frisco+Texas+75033&output=embed"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3340.161235006476!2d-96.8410372!3d33.1573937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864c3fb66bacf469%3A0x3abcb43ccfabd985!2sApex%20Orthopedics!5e0!3m2!1sen!2sus!4v1797032350087!5m2!1sen!2sus"
             className="w-full h-full min-h-[360px] lg:min-h-full"
             style={{ border: 0 }}
             loading="lazy"

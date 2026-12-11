@@ -46,7 +46,7 @@ export default function Footer() {
                         </h3>
                         <div className="space-y-7 font-Matangi-Bold text-sm sm:text-xl min-[900px]:text-2xl lg:text-lg xl:text-xl text-white/90">
                             <p>Phone : (469) 935 7775</p>
-                            <p>Address : 11000 Frisco Street, Suite 200 Frisco, Texas 75033</p>
+                            <p>Address : 9559 Dallas Pkwy, Frisco, TX 75033</p>
                         </div>
                     </div>
 
