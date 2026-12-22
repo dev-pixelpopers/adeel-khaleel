@@ -12,7 +12,7 @@ const conditionsData = [
         title: "NECK & BACK PAIN",
         description:
             "Alleviate chronic or acute neck and back pain with our personalized treatment plans designed to address the root causes.",
-        image: "/NECK.png",
+        image: "/neck-n-back.jpeg",
     },
     {
         id: 2,

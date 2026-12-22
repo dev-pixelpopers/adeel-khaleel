@@ -12,25 +12,25 @@ const servicesData = [
     id: "01",
     title: "EXPERTISE IN SPINE \n AND MUSCULOSKELETAL \n TREATMENTS",
     description: "10 years of comprehensive spine and musculoskeletal care.",
-    image: "/service-1.png",
+    image: "/muscolusskeletal.jpeg",
   },
   {
     id: "02",
     title: "MINIMALLY \n INVASIVE \n SURGERY",
     description: "Advanced techniques for faster recovery and minimal scarring.",
-    image: "/service-2.png",
+    image: "/minimally-invasive-surgery.jpeg",
   },
   {
     id: "03",
     title: "COMPLEX \n DEFORMITY \n CORRECTIONS",
     description: "Tailored surgical solutions for severe spinal conditions.",
-    image: "/service-3.png",
+    image: "/complex-deformity.png",
   },
   {
     id: "04",
     title: "NON-OPERATIVE \n SPINE CARE",
     description: "Targeted physical therapy and interventional pain management.",
-    image: "/service-4.png",
+    image: "/non-operative-spinecare.jpeg",
   },
 ];
 

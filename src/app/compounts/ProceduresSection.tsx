@@ -11,7 +11,7 @@ const surgicalProcedures = [
     title: "Spinal Fusion",
     description:
       "Permanently joins two or more vertebrae to eliminate painful motion and stabilize the spine, often recommended for instability, severe degeneration, or deformity.",
-    image: "/service-1.png",
+    image: "/spinal-fusion.jpeg",
   },
   {
     title: "Laminectomy & Decompression",
@@ -23,13 +23,13 @@ const surgicalProcedures = [
     title: "Microdiscectomy",
     description:
       "A minimally invasive procedure to remove herniated disc material compressing a spinal nerve, easing leg or arm pain with a short recovery.",
-    image: "/service-2.png",
+    image: "/microdiscectomy.webp",
   },
   {
     title: "Artificial Disc Replacement",
     description:
       "Replaces a damaged disc with an artificial one to relieve pain while preserving natural spinal motion, an alternative to fusion for select patients.",
-    image: "/service-3.png",
+    image: "/artificial-disc-replacement.jpeg",
   },
   {
     title: "Scoliosis Correction",
@@ -41,7 +41,7 @@ const surgicalProcedures = [
     title: "Revision Spine Surgery",
     description:
       "Corrects or improves the outcome of a previous spine surgery that did not fully resolve symptoms, tailored to each patient's history.",
-    image: "/service-4.png",
+    image: "/revision-spine-surgery.jpeg",
   },
 ];
 
@@ -50,7 +50,7 @@ const nonSurgicalProcedures = [
     title: "Epidural Steroid Injections",
     description:
       "Delivers anti-inflammatory medication directly to irritated spinal nerves to reduce pain and inflammation without surgery.",
-    image: "/NECK.png",
+    image: "/apidural-steroid-injections.jpeg",
   },
   {
     title: "Kyphoplasty & Vertebroplasty",
@@ -103,9 +103,8 @@ function ProcedureRow({ item, index }: { item: Procedure; index: number }) {
   return (
     <div
       ref={rowRef}
-      className={`flex flex-col ${
-        reversed ? "lg:flex-row-reverse" : "lg:flex-row"
-      } items-center gap-8 lg:gap-14 mb-14 last:mb-0`}
+      className={`flex flex-col ${reversed ? "lg:flex-row-reverse" : "lg:flex-row"
+        } items-center gap-8 lg:gap-14 mb-14 last:mb-0`}
     >
       <div ref={imageRef} className="w-full lg:w-2/5 flex justify-center">
         <div
