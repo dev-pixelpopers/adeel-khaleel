@@ -108,7 +108,7 @@ export default function MeetTheTeamSection() {
             >
               <img
                 src="/adeel-image.png"
-                alt="Dr. Muhammad Adeel Khaleel"
+                alt="Dr. Mohammed Adeel Khaleel"
                 className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[95%] object-contain object-bottom"
               />
             </div>
@@ -116,7 +116,7 @@ export default function MeetTheTeamSection() {
 
           <div ref={spotlightTextRef} className="w-full lg:w-3/5">
             <h2 className="text-[#545454] font-Adorage uppercase text-[30px] sm:text-[38px] leading-tight">
-              Dr. Muhammad Adeel Khaleel
+              Dr. Mohammed Adeel Khaleel
             </h2>
             <p className="mt-1 text-[#8E6C36] font-Matangi-Bold uppercase tracking-wide text-sm sm:text-base">
               Spine Surgery Specialist

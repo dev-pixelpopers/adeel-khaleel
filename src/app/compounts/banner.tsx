@@ -249,7 +249,7 @@ export default function Banner() {
         <div className="relative w-full lg:min-h-[720px] flex items-center justify-center">
           <div className="absolute top-0 lg:inset-0 flex flex-col justify-start lg:justify-center z-0 lg:pt-2 min-[900px]:pl-10 lg:pl-0 xl:pt-[120px] max-[1300px]:px-5 max-[1024px]:w-full">
             <h1 ref={headingRef} className="text-white text-left text-[45px] 3xs:text-[50px] 2xs:text-[65px] min-[500px]:text-[84px] sm:text-[80px] md:text-[120px] min-[900px]:text-[150px] lg:text-[174px] xl:text-[200px] 2xl:text-[250px] 3xl:text-[300px] font-Adorage font-normal lg:leading-[180px] lg:text-center drop-shadow-[0_4px_0px_#00000066]">
-              MUHAMMAD
+              Mohammed
             </h1>
 
             <div ref={leftTextRef} className="flex flex-col text-white text-2xl 2xs:text-[28px] xs:text-[32px] min-[500px]:text-[40px] sm:text-[46px] md:text-[70px] min-[900px]:text-[75px] lg:text-[70px] xl:text-[100px] 2xl:text-[120px] 3xl:text-[140px] font-Matangi-Light leading-[0.95] mt-4 xl:pl-1 drop-shadow-[0_4px_0px_#00000066]">
@@ -261,7 +261,7 @@ export default function Banner() {
           <div ref={mainBannerImage} className="relative z-10 flex justify-end w-full min-[1100px]:justify-center items-end h-full min-[900px]:ml-[-16%] lg:ml-[-0%] pt-[12%] 3xs:pt-[4%] xs:pt-[8%] lg:pt-[80%] xl:pt-[20%]">
             <img
               src="/adeel-image.png"
-              alt="Dr. Muhammad Adeel Khaleel"
+              alt="Dr. Mohammed Adeel Khaleel"
               className="h-[500px] 3xs:h-[550px] min-[500px]:h-[500px] sm:h-[600px] md:h-[700px] min-[900px]:h-[900px] lg:h-[850px] xl:h-[600px]  min-[1900px]:h-[750px]  object-contain object-bottom mix-blend-screen"
             />
           </div>
