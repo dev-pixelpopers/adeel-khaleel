@@ -10,8 +10,8 @@ export default function PostOperationPage() {
       <Header />
       <InnerPageBanner
         eyebrow="On The Road To Recovery"
-        title="Post Operation"
-        description="Guidance for a safe, comfortable recovery in the days and weeks following your surgery."
+        title="Spine Surgery Recovery"
+        description="Navigate your recovery after spine surgery with personalized guidance on wound care, pain management, physical activity and returning to your daily routine safely."
       />
       <PostOperationSection />
       <ContactCTASection />

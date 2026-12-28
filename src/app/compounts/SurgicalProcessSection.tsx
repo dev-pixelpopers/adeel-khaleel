@@ -11,25 +11,25 @@ const processSteps = [
     id: "01",
     title: "Consultation",
     description:
-      "A thorough evaluation of your condition, imaging, and medical history to determine the right path forward.",
+      "A comprehensive assessment of your symptoms, medical history and diagnostic imaging to determine whether surgical intervention is appropriate for your condition.",
   },
   {
     id: "02",
     title: "Pre-Operation",
     description:
-      "Preoperative testing and medical clearance scheduled 1-2 weeks ahead to ensure you're ready for surgery.",
+      "Preoperative testing, medical clearance when required and individualized preparation instructions to help you prepare for your scheduled procedure.",
   },
   {
     id: "03",
     title: "Surgery Day",
     description:
-      "Your procedure is performed at an accredited partner facility by Dr. Khaleel and his surgical team.",
+      "Your surgical team reviews the planned procedure, addresses your questions and provides care according to your individual surgical and medical requirements.",
   },
   {
     id: "04",
     title: "Post-Operation",
     description:
-      "Guided recovery with a personalized rehabilitation plan to support a full, lasting return to daily life.",
+      "Structured follow-up care, recovery guidance and rehabilitation recommendations based on your procedure, healing progress and functional needs.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function SurgicalProcessSection() {
     >
       <div className="max-w-[1200px] mx-auto">
         <h2 className="text-[#545454] font-Adorage uppercase text-[32px] sm:text-[48px] md:text-[58px] font-normal text-center leading-tight tracking-tight mb-14">
-          What To Expect
+          What to Expect Throughout Your Surgical Journey
         </h2>
 
         <div

@@ -10,8 +10,8 @@ export default function ProceduresPage() {
       <Header />
       <InnerPageBanner
         eyebrow="How We Treat"
-        title="Procedures"
-        description="A closer look at the surgical and non-surgical procedures Dr. Khaleel offers to treat spine and musculoskeletal conditions."
+        title="Spinal Fusion Surgery & Specialized Spine Procedures"
+        description="Explore surgical and non-surgical treatment options designed to address spinal conditions, relieve nerve compression, improve stability and support mobility through individualized clinical care."
       />
       <ProceduresSection />
       <ContactCTASection />

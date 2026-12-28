@@ -8,8 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { value: "10+", label: "Years of Spine Surgery Experience" },
-  { value: "Fellowship", label: "Trained in Minimally Invasive Spine Surgery" },
-  { value: "AAOS / NASS", label: "Board Certified & Society Member" },
+  { value: "Fellowship", label: "Advanced Training in Spine Surgery" },
+  { value: "AAOS / NASS", label: "Professional Society Memberships" },
 ];
 
 const affiliations = [
@@ -50,6 +50,9 @@ export default function SurgeryTrustSection() {
         <h2 className="text-[#545454] font-Adorage uppercase text-[32px] sm:text-[48px] md:text-[58px] font-normal leading-tight tracking-tight">
           Why Patients Trust Dr. Khaleel
         </h2>
+        <p className="mt-6 max-w-[900px] mx-auto text-[#555555] font-Matangi-Regular text-base sm:text-lg leading-relaxed">
+          As a minimally invasive spine surgeon, Dr. Khaleel combines surgical experience with a patient-centered approach to clinical decision-making. His focus is on selecting appropriate treatment options, explaining surgical considerations and supporting patients throughout their treatment and recovery.
+        </p>
 
         <div
           ref={gridRef}
@@ -90,7 +93,7 @@ export default function SurgeryTrustSection() {
           href="/meet-the-team"
           className="inline-block mt-10 border-2 border-[#8E6C36] text-[#8E6C36] font-Matangi-Bold text-base px-8 py-3 rounded-full transition-colors duration-300 hover:bg-[#8E6C36] hover:text-white"
         >
-          Meet The Team
+          Meet the Team
         </a>
       </div>
     </section>

@@ -7,30 +7,55 @@ import ReclaimLifeSection from "./ReclaimLifeSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const servicesData = [
+interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  /** Turns this phrase of the description into a link */
+  link?: { text: string; href: string };
+}
+
+function ServiceDescription({ description, link }: ServiceItem) {
+  if (!link) return description;
+  const [before, after] = description.split(link.text);
+  return (
+    <>
+      {before}
+      <a href={link.href} className="text-[#8E6C36] underline underline-offset-4 hover:no-underline">
+        {link.text}
+      </a>
+      {after}
+    </>
+  );
+}
+
+const servicesData: ServiceItem[] = [
   {
     id: "01",
-    title: "EXPERTISE IN SPINE \n AND MUSCULOSKELETAL \n TREATMENTS",
-    description: "10 years of comprehensive spine and musculoskeletal care.",
+    title: "EXPERTISE IN SPINE AND MUSCULOSKELETAL CARE",
+    description: "Over a decade of experience as an orthopedic spine surgeon, providing individualized surgical and non-surgical care.",
     image: "/muscolusskeletal.jpeg",
   },
   {
     id: "02",
-    title: "MINIMALLY \n INVASIVE \n SURGERY",
-    description: "Advanced techniques for faster recovery and minimal scarring.",
+    title: "MINIMALLY INVASIVE SPINE SURGERY",
+    description: "As a minimally invasive spine surgeon, Dr. Khaleel uses techniques designed to reduce tissue disruption and support recovery.",
     image: "/minimally-invasive-surgery.jpeg",
+    link: { text: "minimally invasive spine surgeon", href: "/surgery" },
   },
   {
     id: "03",
-    title: "COMPLEX \n DEFORMITY \n CORRECTIONS",
-    description: "Tailored surgical solutions for severe spinal conditions.",
+    title: "COMPLEX SPINAL DEFORMITY CORRECTIONS",
+    description: "Individualized surgical approaches to address complex spinal deformities, restore alignment and improve spinal function.",
     image: "/complex-deformity.png",
   },
   {
     id: "04",
-    title: "NON-OPERATIVE \n SPINE CARE",
-    description: "Targeted physical therapy and interventional pain management.",
+    title: "NON-OPERATIVE SPINE CARE",
+    description: "Personalized musculoskeletal pain treatment through targeted physical therapy and interventional pain management to support mobility and function.",
     image: "/non-operative-spinecare.jpeg",
+    link: { text: "musculoskeletal pain treatment", href: "/services" },
   },
 ];
 
@@ -327,14 +352,12 @@ export default function Services() {
                   </div>
                 </div>
 
-                {/* Titles vertical track */}
-                <div className="overflow-hidden h-[100px] xs:h-[120px] sm:h-[150px] md:h-[170px] min-[900px]:h-[180px] lg:h-[190px] xl:h-[280px] w-full">
-                  <div ref={titlesWrapperRef} className="flex flex-col w-full h-full">
+                {/* Titles vertical track: slides share one grid cell, so the track fits the longest slide; bottom-aligned to keep the gap to the description constant */}
+                <div className="overflow-hidden grid w-full">
+                  <div ref={titlesWrapperRef} className="grid w-full">
                     {servicesData.map((item, index) => (
-                      <div key={index} className="h-full shrink-0 flex items-center">
-                        <h3 className="text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[38px] md:text-[44px] min-[900px]:text-[50px] lg:text-[40px] xl:text-[60px] font-Adorage uppercase text-[#545454] leading-tight" style={{
-                          whiteSpace: "pre-line"
-                        }}>
+                      <div key={index} className="col-start-1 row-start-1 flex items-end" style={{ transform: `translateY(${index * 100}%)` }}>
+                        <h3 className="text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[38px] md:text-[44px] min-[900px]:text-[50px] lg:text-[40px] xl:text-[clamp(40px,7.2vh,60px)] font-Adorage uppercase text-[#545454] leading-tight text-balance">
                           {item.title}
                         </h3>
                       </div>
@@ -342,13 +365,13 @@ export default function Services() {
                   </div>
                 </div>
 
-                {/* Descriptions vertical track */}
-                <div className="overflow-hidden h-[70px] xs:h-[90px] sm:h-[100px] md:h-[110px] lg:h-[120px] w-full">
-                  <div ref={descriptionsWrapperRef} className="flex flex-col w-full h-full">
+                {/* Descriptions vertical track: sized to the longest slide, top-aligned under the title */}
+                <div className="overflow-hidden grid w-full mt-3 md:mt-4 xl:mt-6">
+                  <div ref={descriptionsWrapperRef} className="grid w-full">
                     {servicesData.map((item, index) => (
-                      <div key={index} className="h-full shrink-0 flex items-center">
-                        <p className="text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-2xl min-[900px]:text-3xl lg:text-[24px] xl:text-[35px] text-[#545454] font-Matangi-Regular leading-relaxed pt-2" >
-                          {item.description}
+                      <div key={index} className="col-start-1 row-start-1 flex items-start" style={{ transform: `translateY(${index * 100}%)` }}>
+                        <p className="text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-2xl min-[900px]:text-3xl lg:text-[24px] xl:text-[clamp(18px,min(1.9vw,3.7vh),35px)] text-[#545454] font-Matangi-Regular leading-relaxed pt-2" >
+                          <ServiceDescription {...item} />
                         </p>
                       </div>
                     ))}

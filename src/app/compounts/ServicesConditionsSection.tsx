@@ -10,32 +10,36 @@ const conditions = [
   {
     title: "Neck & Back Pain",
     description:
-      "Alleviate chronic or acute neck and back pain with personalized treatment plans designed to address the root causes.",
+      "Persistent neck and back pain can affect mobility, sleep and everyday activities. As a neck pain specialist serving Dallas, TX, Dr. Khaleel evaluates the underlying causes of discomfort and develops treatment plans based on the patient's diagnosis and functional needs.",
     image: "/NECK.png",
   },
   {
     title: "Scoliosis",
     description:
-      "Receive expert care for scoliosis with customized treatments that aim to manage and improve spinal curvature.",
+      "Scoliosis involves an abnormal curvature of the spine that may affect posture, alignment and physical function. Dr. Khaleel provides scoliosis treatment in Frisco, evaluating the severity and progression of spinal curvature to determine appropriate management options.",
     image: "/SCOLIOSIS.png",
+    href: "/scoliosis",
   },
   {
-    title: "Sports Injury",
+    title: "Sports Injuries",
     description:
-      "Recover from sports-related injuries with targeted therapies and rehabilitation programs designed to restore function.",
+      "Sports-related spinal injuries require careful assessment to identify affected structures and determine the extent of injury. Treatment focuses on managing symptoms, supporting rehabilitation and helping patients return to physical activity when medically appropriate.",
     image: "/SPORTS.png",
+    href: "/sports-injury",
   },
   {
     title: "Spine Trauma",
     description:
-      "Benefit from specialized care for spine trauma, including injury assessment, pain management, and rehabilitation.",
+      "Spinal fractures and traumatic injuries require specialized evaluation to assess spinal stability and potential nerve involvement. Dr. Khaleel provides spine trauma care for patients across DFW, with treatment recommendations based on injury severity and individual medical needs.",
     image: "/SPINE.png",
+    href: "/spine-trauma",
   },
   {
     title: "Herniated Disc",
     description:
-      "Find relief from the pain and discomfort of a herniated disc through advanced diagnostic and treatment options.",
+      "A herniated disc can cause localized pain, radiating discomfort, numbness or muscle weakness. Dr. Khaleel provides herniated disc treatment in Frisco, TX, with surgical and non-surgical options determined by the location and severity of the condition.",
     image: "/service-1.png",
+    href: "/herniated-disc",
   },
 ];
 
@@ -73,17 +77,15 @@ export default function ServicesConditionsSection() {
       ref={sectionRef}
       className="w-full bg-white py-20 md:py-28 px-6 md:px-12 select-none"
     >
-      <div ref={headingRef} className="max-w-[820px] mx-auto text-center">
+      <div ref={headingRef} className="text-center">
         <span className="text-[#8E6C36] font-Matangi-Bold uppercase tracking-[0.3em] text-sm">
           Conditions We Treat
         </span>
-        <h2 className="mt-4 text-[#545454] font-Adorage uppercase text-[34px] sm:text-[46px] md:text-[54px] leading-[1.05] tracking-tight">
-          Our Range Of Services
+        <h2 className="max-w-[820px] mx-auto mt-4 text-[#545454] font-Adorage uppercase text-[34px] sm:text-[46px] md:text-[54px] leading-[1.05] tracking-tight">
+          Specialized Care for Neck and Spine Conditions
         </h2>
-        <p className="mt-5 text-[#555555] font-Matangi-Regular text-lg sm:text-xl leading-relaxed">
-          At Mohammed Khaleel, MD, we specialize in comprehensive care for a
-          range of conditions affecting the neck and spine. Explore our
-          services below.
+        <p className="max-w-[1280px] mx-auto mt-5 text-[#555555] font-Matangi-Regular text-lg sm:text-xl leading-relaxed">
+          As a specialist in back problems and spinal conditions, Dr. Khaleel provides comprehensive evaluation and treatment for patients experiencing acute pain, chronic discomfort, spinal injuries and structural abnormalities. His approach focuses on identifying the underlying cause of symptoms and determining appropriate surgical or non-surgical treatment options. Explore the conditions we treat and the specialized care available to support your spinal health.
         </p>
       </div>
 
@@ -94,12 +96,11 @@ export default function ServicesConditionsSection() {
             ref={(el) => {
               cardsRef.current[index] = el;
             }}
-            className={`group relative rounded-2xl overflow-hidden border border-[#EBE3C8] flex flex-col items-start transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_45px_-15px_rgba(142,108,54,0.35)] ${
-              index === conditions.length - 1 &&
+            className={`group relative rounded-2xl overflow-hidden border border-[#EBE3C8] flex flex-col items-start transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_45px_-15px_rgba(142,108,54,0.35)] ${index === conditions.length - 1 &&
               conditions.length % 3 === 2
-                ? "sm:col-span-2 lg:col-span-1"
-                : ""
-            }`}
+              ? "sm:col-span-2 lg:col-span-1"
+              : ""
+              }`}
             style={{ background: "#FFFFFF" }}
           >
             <div className="relative w-full h-[220px] overflow-hidden">
@@ -118,6 +119,16 @@ export default function ServicesConditionsSection() {
               <p className="mt-3 text-[#555] font-Matangi-Regular text-lg leading-relaxed">
                 {item.description}
               </p>
+
+              {item.href && (
+                <a
+                  href={item.href}
+                  aria-label={`Learn more about ${item.title}`}
+                  className="mt-5 inline-block text-[#8E6C36] font-Matangi-Bold text-base hover:underline after:absolute after:inset-0"
+                >
+                  Learn More
+                </a>
+              )}
 
               <div className="mt-6 w-10 h-[3px] bg-[#8E6C36] rounded-full transition-all duration-500 group-hover:w-16" />
             </div>

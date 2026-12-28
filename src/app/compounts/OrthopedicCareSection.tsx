@@ -90,15 +90,15 @@ export default function OrthopedicCareSection() {
             <div className="w-full text-center mb-30 sm:mb-55 flex flex-col items-center justify-center">
                 <div ref={headingRef} className="flex flex-col items-center justify-center text-[#545454] font-Adorage uppercase tracking-tight">
                     <h2 className="text-2xl 2xs:text-[28px] xs:text-[32px] min-[500px]:text-[42px] sm:text-[45px] md:text-[60px] min-[900px]:text-[77px] lg:text-[82px] font-normal leading-[0.95]">
-                        ORTHOPEDIC CARE FOR
+                        Specialized Orthopedic Care for
                     </h2>
                     <h3 className="text-2xl 2xs:text-[28px] xs:text-[32px] min-[500px]:text-[42px] sm:text-[45px] md:text-[60px] min-[900px]:text-[77px] lg:text-[82px] font-normal xs:leading-[1] mt-2">
-                        NECK AND SPINE CONDITIONS
+                        Neck and Spine Conditions
                     </h3>
                 </div>
 
                 <p ref={textRef} className="max-w-[280px] 2xs:max-w-[320px] xs:max-w-[350px] min-[500px]:max-w-[480px] sm:max-w-[500px] md:max-w-[600px] min-[900px]:max-w-[770px] lg:max-w-[800px] xl:max-w-[1000px] mt-8 md:mt-7 text-sm 2xs:text-base xs:text-lg sm:text-[20px] md:text-[25px] text-[#555555] font-Matangi-Bold font-normal leading-relaxed md:leading-[45px]">
-                    At Mohammed Khaleel, MD, we specialize in comprehensive care for a range of conditions affecting the neck and spine. Our expert team is dedicated to providing effective orthopedic treatments tailored to your needs. Explore our services below.
+                    From persistent neck and back pain to herniated discs, spinal injuries and complex deformities, Dr. Khaleel provides specialized care for a range of spinal conditions. His approach emphasizes accurate diagnosis, appropriate treatment selection and long-term spinal health. Explore the conditions we treat below.
                 </p>
             </div>
 

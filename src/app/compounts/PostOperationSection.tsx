@@ -10,33 +10,33 @@ const groups = [
   {
     title: "Immediately After Surgery",
     items: [
-      "You will be monitored in recovery before being cleared to go home or to your room.",
-      "Some grogginess, soreness, and swelling near the incision is expected.",
-      "Arrange for a responsible adult to drive you home and stay with you the first night.",
+      "Your condition will be monitored before discharge or transfer to your hospital room.",
+      "Mild soreness, drowsiness and swelling around the incision may occur following surgery.",
+      "Arrange for a responsible adult to drive you home and stay with you overnight following discharge, as instructed.",
     ],
   },
   {
     title: "Wound Care",
     items: [
-      "Keep the incision clean and dry as instructed by our team.",
-      "Watch for increased redness, warmth, or drainage at the site.",
-      "Attend your scheduled follow-up for suture or staple removal.",
+      "Keep your surgical incision clean and dry according to your postoperative instructions.",
+      "Monitor the incision for increased redness, warmth, swelling or unusual drainage.",
+      "Attend scheduled follow-up appointments for wound assessment and suture or staple removal, if required.",
     ],
   },
   {
     title: "Activity & Movement",
     items: [
-      "Gradually increase activity as guided, avoiding heavy lifting or twisting.",
-      "Short, frequent walks help circulation and support early recovery.",
-      "Begin physical therapy only when cleared by Dr. Khaleel.",
+      "Gradually increase physical activity while following prescribed lifting, bending and twisting restrictions.",
+      "Take short, frequent walks as advised to support circulation and mobility.",
+      "Begin physical therapy and rehabilitation only after receiving clearance from Dr. Khaleel.",
     ],
   },
   {
-    title: "When To Call Us",
+    title: "When to Seek Medical Attention",
     items: [
-      "Fever, chills, or a rapidly worsening incision.",
-      "Sudden or severe pain not controlled by prescribed medication.",
-      "New numbness, weakness, or loss of bladder or bowel control.",
+      "Contact your surgical team promptly if you experience fever, chills or worsening wound symptoms.",
+      "Seek prompt medical attention for severe pain that is not controlled by prescribed medication.",
+      "Seek emergency medical care for new weakness, numbness or loss of bladder or bowel control.",
     ],
   },
 ];
@@ -88,6 +88,9 @@ export default function PostOperationSection() {
       className="w-full bg-white py-20 px-6 md:px-12 select-none"
     >
       <div className="max-w-[1100px] mx-auto">
+        <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] leading-tight text-center text-balance mb-12">
+          Essential Guidelines for Postoperative Spine Care
+        </h2>
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {groups.map((group) => (
             <div

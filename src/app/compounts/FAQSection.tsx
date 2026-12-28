@@ -3,42 +3,48 @@ import React, { useState } from "react";
 
 const faqData = [
   {
-    question: "When is the Date of Surgery?",
+    question: "How do I find a qualified spine surgery specialist near me?",
     answer:
-      "Your surgery date will be scheduled during your pre-operative consultation based on facility availability and medical necessity.",
+      "When choosing a spine specialist, consider their medical qualifications, surgical experience, areas of specialization and approach to patient care. Dr. Khaleel provides surgical and non-surgical spine care for patients across Frisco, Dallas and the surrounding areas.",
   },
   {
-    question: "What Time is My Surgery?",
+    question: "When should I consult a spine specialist?",
     answer:
-      "Exact surgery timing is confirmed 24 to 48 hours prior to the procedure date by the hospital or surgical center.",
+      "Persistent neck or back pain, radiating pain, numbness or reduced mobility may warrant a specialist evaluation. A consultation can help identify the underlying cause of your symptoms and determine appropriate treatment options.",
   },
   {
-    question: "Where Will I Have Surgery?",
+    question: "Do all spine conditions require surgery?",
     answer:
-      "Surgeries are performed at our accredited partner hospital facilities and surgical centers in the Dallas/Fort Worth area.",
+      "No. Many spinal conditions can be managed through non-surgical treatments, including physical therapy and pain management. Surgical intervention may be considered depending on the diagnosis, severity of symptoms and response to conservative treatment.",
   },
   {
-    question: "When is the Preoperative Testing Appointment?",
+    question: "What spinal conditions does Dr. Khaleel treat?",
     answer:
-      "Preoperative testing is typically scheduled 1 to 2 weeks before your surgery date to ensure all health clearances are in order.",
+      "Dr. Khaleel treats a range of spinal conditions, including herniated discs, scoliosis, spinal deformities, spine trauma and neck and back pain. Treatment recommendations are based on each patient's clinical evaluation and individual needs.",
   },
   {
-    question: "Will I Need to See My PCP or Cardiologist?",
+    question: "What are the benefits of minimally invasive spine surgery?",
     answer:
-      "Depending on your medical history, medical clearance from your Primary Care Physician or Cardiologist may be required before proceeding.",
+      "Minimally invasive techniques may offer benefits such as smaller incisions, reduced tissue disruption and shorter recovery periods compared with traditional open surgery. Suitability depends on the patient's condition, medical history and specific surgical requirements.",
   },
   {
-    question: "What Medications Can I Take?",
+    question: "What should I expect during my first spine consultation?",
     answer:
-      "You will receive a detailed instruction sheet listing which medications to continue and which (such as blood thinners) to stop prior to surgery.",
+      "Your initial consultation typically involves a review of your medical history, symptoms, previous treatments and available diagnostic imaging. Dr. Khaleel will discuss your condition, potential treatment options and recommended next steps.",
   },
 ];
 
 interface FAQSectionProps {
   variant?: "dark" | "light";
+  title?: string;
+  items?: { question: string; answer: string }[];
 }
 
-export default function FAQSection({ variant = "dark" }: FAQSectionProps) {
+export default function FAQSection({
+  variant = "dark",
+  title = "Frequently Asked Questions About Spine Care",
+  items = faqData,
+}: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const isLight = variant === "light";
 
@@ -55,30 +61,28 @@ export default function FAQSection({ variant = "dark" }: FAQSectionProps) {
 
   return (
     <section
-      className={`relative w-full min-h-[700px] bg-cover bg-center bg-no-repeat py-18 px-10 md:px-16 lg:px-35 select-none flex flex-col items-center justify-center ${
-        isLight ? "bg-white" : ""
-      }`}
+      className={`relative w-full min-h-[700px] bg-cover bg-center bg-no-repeat py-18 px-10 md:px-16 lg:px-35 select-none flex flex-col items-center justify-center ${isLight ? "bg-white" : ""
+        }`}
       style={isLight ? undefined : { backgroundImage: "url('/reclaimlife-bg.png')" }}
     >
       <div className="w-full mx-auto flex flex-col items-center">
 
         <h2
-          className={`font-Adorage uppercase text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[45px] md:text-[60px] lg:text-[70px] xl:text-[82px] font-normal tracking-wide text-center leading-tight mb-12 ${
-            isLight
+          className={`font-Adorage uppercase text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[45px] md:text-[60px] lg:text-[70px] xl:text-[82px] font-normal tracking-wide text-center text-balance leading-tight mb-12 ${isLight
               ? "text-[#545454]"
               : "text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.2)]"
-          }`}
+            }`}
         >
-          HAVE QUESTIONS, WE HAVE ANSWERS
+          {title}
         </h2>
 
         <div className="w-full space-y-5">
-          {faqData.map((faq, index) => {
+          {items.map((faq, index) => {
             const isOpen = openIndex === index;
 
             return (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className="w-full transition-colors duration-200 border-b"
                 style={gradientBorderStyle}
               >
@@ -87,34 +91,31 @@ export default function FAQSection({ variant = "dark" }: FAQSectionProps) {
                   className="w-full flex items-center justify-between py-6 text-left focus:outline-none group cursor-pointer"
                 >
                   <span
-                    className={`font-Matangi-Medium text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-[30px] lg:text-[36px] font-normal tracking-wide pr-4 ${
-                      isLight ? "text-[#333]" : "text-white"
-                    }`}
+                    className={`font-Matangi-Medium text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-[30px] lg:text-[36px] font-normal tracking-wide pr-4 ${isLight ? "text-[#333]" : "text-white"
+                      }`}
                   >
                     {faq.question}
                   </span>
 
-                        <svg
-                            className={`w-3 h-3 xs:w-5 xs:h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 transition-transform duration-300 ease-in-out shrink-0 ${isLight ? "text-[#8E6C36]" : "text-white"} ${isOpen ? "rotate-180" : "rotate-0"
-                                }`}
-                            width="12" height="12" viewBox="0 0 36 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M1.39258 1.43604L17.8926 17.436L34.3926 1.43604" stroke="currentColor" strokeWidth="4" />
-                        </svg>
+                  <svg
+                    className={`w-3 h-3 xs:w-5 xs:h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 transition-transform duration-300 ease-in-out shrink-0 ${isLight ? "text-[#8E6C36]" : "text-white"} ${isOpen ? "rotate-180" : "rotate-0"
+                      }`}
+                    width="12" height="12" viewBox="0 0 36 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.39258 1.43604L17.8926 17.436L34.3926 1.43604" stroke="currentColor" strokeWidth="4" />
+                  </svg>
 
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen
+                  className={`grid transition-all duration-300 ease-in-out ${isOpen
                       ? "grid-rows-[1fr] opacity-100 pb-6"
                       : "grid-rows-[0fr] opacity-0 pb-0"
-                  }`}
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <p
-                      className={`font-Matangi-Regular text-sm 2xs:text-base md:text-xl lg:text-[28px] font-light leading-relaxed pr-4 xs:pr-8 ${
-                        isLight ? "text-[#555555]" : "text-white/90"
-                      }`}
+                      className={`font-Matangi-Regular text-sm 2xs:text-base md:text-xl lg:text-[28px] font-light leading-relaxed pr-4 xs:pr-8 ${isLight ? "text-[#555555]" : "text-white/90"
+                        }`}
                     >
                       {faq.answer}
                     </p>

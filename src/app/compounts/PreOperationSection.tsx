@@ -8,36 +8,36 @@ gsap.registerPlugin(ScrollTrigger);
 
 const groups = [
   {
-    title: "Preoperative Testing",
+    title: "Preoperative Testing for Spine Surgery",
     items: [
-      "Testing is typically scheduled 1-2 weeks before your surgery date.",
-      "Bloodwork, EKG, or imaging may be required based on your health history.",
-      "Medical clearance from your PCP or cardiologist may be needed.",
+      "Complete preoperative testing, typically scheduled one to two weeks before surgery.",
+      "Undergo bloodwork, EKG or imaging as recommended based on your medical history.",
+      "Obtain medical clearance from your primary care physician or cardiologist if required.",
     ],
   },
   {
     title: "Medication Guidelines",
     items: [
-      "You will receive a detailed list of medications to continue or stop.",
-      "Blood thinners are often paused several days before surgery.",
-      "Confirm all current medications and supplements with our team.",
+      "Follow individualized instructions regarding which medications to continue or temporarily discontinue.",
+      "Discuss blood thinners and any necessary medication adjustments with your surgical team.",
+      "Inform your care team about all current medications, vitamins and supplements.",
     ],
   },
   {
     title: "One Week Before Surgery",
     items: [
-      "Arrange transportation to and from the surgical facility.",
-      "Prepare your home for a comfortable recovery afterward.",
-      "Complete any remaining preoperative appointments.",
+      "Arrange reliable transportation to and from the surgical facility.",
+      "Prepare your home environment for a comfortable and supported recovery.",
+      "Complete any remaining medical evaluations and preoperative appointments.",
     ],
   },
   {
-    title: "Day Of Surgery",
+    title: "Day of Surgery",
     items: [
-      "Follow fasting instructions provided by our team.",
-      "Shower with antibacterial soap as directed.",
-      "Leave jewelry, makeup, and valuables at home.",
-      "Arrive at the facility at your confirmed check-in time.",
+      "Follow the fasting instructions provided by your surgical team.",
+      "Shower with antibacterial soap if instructed by your care team.",
+      "Leave jewelry, makeup and personal valuables at home.",
+      "Arrive at the surgical facility at your confirmed check-in time.",
     ],
   },
 ];
@@ -89,6 +89,9 @@ export default function PreOperationSection() {
       className="w-full bg-white py-20 px-6 md:px-12 select-none"
     >
       <div className="max-w-[1100px] mx-auto">
+        <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] leading-tight text-center text-balance mb-12">
+          Your Spine Surgery Preparation Checklist
+        </h2>
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {groups.map((group) => (
             <div

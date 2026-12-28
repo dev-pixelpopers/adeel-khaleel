@@ -7,12 +7,14 @@ interface InnerPageBannerProps {
   eyebrow: string;
   title: string;
   description?: string;
+  ctaLabel?: string;
 }
 
 export default function InnerPageBanner({
   eyebrow,
   title,
   description,
+  ctaLabel,
 }: InnerPageBannerProps) {
   const bannerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -69,6 +71,14 @@ export default function InnerPageBanner({
         >
           {description}
         </p>
+      )}
+      {ctaLabel && (
+        <a
+          href="/contact"
+          className="relative mt-8 px-8 py-3.5 rounded-full bg-[#8E6C36] border-2 border-white/90 text-white font-Matangi-Bold text-base sm:text-lg tracking-wide shadow-md transition-transform duration-300 hover:scale-105"
+        >
+          {ctaLabel}
+        </a>
       )}
     </section>
   );

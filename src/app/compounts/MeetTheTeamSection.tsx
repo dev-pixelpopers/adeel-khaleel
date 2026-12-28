@@ -8,29 +8,30 @@ import InnerPageBanner from "./InnerPageBanner";
 gsap.registerPlugin(ScrollTrigger);
 
 const credentials = [
-  "Board Certified Orthopedic Spine Surgeon",
+  "Board-Certified Orthopedic Spine Surgeon",
   "Fellowship-Trained in Minimally Invasive Spine Surgery",
-  "Member, AAOS & North American Spine Society",
-  "10+ Years Serving the Dallas/Fort Worth Area",
+  "Member of the American Academy of Orthopaedic Surgeons (AAOS)",
+  "Member of the North American Spine Society (NASS)",
+  "Over 10 Years of Experience Serving Dallas–Fort Worth",
 ];
 
 const teamMembers = [
   {
     name: "Sarah Whitfield, PA-C",
     role: "Physician Assistant",
-    bio: "Supports surgical planning and post-operative recovery for every spine patient.",
+    bio: "Assists with surgical planning and post-operative care, supporting patients throughout their surgical treatment and recovery.",
     image: "/adeel-image.png",
   },
   {
     name: "Karen Ilford, NP",
     role: "Nurse Practitioner",
-    bio: "Oversees pre-operative evaluations and ongoing non-surgical spine care.",
+    bio: "Supports preoperative evaluations and ongoing non-surgical spine care, helping patients manage their conditions throughout treatment.",
     image: "/adeel-image.png",
   },
   {
     name: "Maria Dosett",
     role: "Patient Care Coordinator",
-    bio: "Guides patients through scheduling, insurance, and day-of-surgery logistics.",
+    bio: "Coordinates appointments, insurance-related matters and surgical arrangements, helping patients navigate the administrative aspects of their care.",
     image: "/adeel-image.png",
   },
 ];
@@ -88,8 +89,8 @@ export default function MeetTheTeamSection() {
     <div ref={pageRef} className="w-full bg-white select-none">
       <InnerPageBanner
         eyebrow="Our Team"
-        title="Meet The Team"
-        description="A dedicated team of specialists working alongside Dr. Khaleel to deliver compassionate, expert spine and orthopedic care from consultation through recovery."
+        title="Meet Mohammed Khaleel, MD & His Team"
+        description="A dedicated team of healthcare professionals working together to provide specialized spine and orthopedic care, with personalized guidance from your initial consultation through treatment and recovery."
       />
 
       {/* Doctor spotlight */}
@@ -116,19 +117,20 @@ export default function MeetTheTeamSection() {
 
           <div ref={spotlightTextRef} className="w-full lg:w-3/5">
             <h2 className="text-[#545454] font-Adorage uppercase text-[30px] sm:text-[38px] leading-tight">
-              Dr. Mohammed Adeel Khaleel
+              Meet Dr. Adeel Khaleel
             </h2>
             <p className="mt-1 text-[#8E6C36] font-Matangi-Bold uppercase tracking-wide text-sm sm:text-base">
               Spine Surgery Specialist
             </p>
 
             <p className="mt-5 text-[#555555] font-Matangi-Regular text-base leading-relaxed">
-              For over a decade, Dr. Khaleel has been a respected spine surgeon
-              in the Dallas and Fort Worth areas, specializing in minimally
-              invasive procedures and complex deformity corrections.
+              With over a decade of experience serving the Dallas–Fort Worth community, Dr. Adeel Khaleel specializes in minimally invasive spine surgery and complex spinal deformity correction. His clinical approach combines detailed diagnostic evaluation, surgical precision and individualized treatment planning, helping patients make informed decisions about their spinal health and long-term recovery.
             </p>
 
-            <ul className="mt-6 space-y-3">
+            <h3 className="mt-8 text-[#545454] font-Adorage uppercase text-[22px] sm:text-[26px] leading-tight">
+              Spine Surgeon Credentials
+            </h3>
+            <ul className="mt-4 space-y-3">
               {credentials.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <svg
@@ -170,9 +172,12 @@ export default function MeetTheTeamSection() {
       {/* Supporting team grid */}
       <section className="w-full px-6 md:px-12 pb-24">
         <div className="max-w-[1200px] mx-auto">
-          <h3 className="text-[#545454] font-Adorage uppercase text-[26px] sm:text-[32px] text-center mb-10">
-            Supporting Care Team
-          </h3>
+          <h2 className="text-[#545454] font-Adorage uppercase text-[26px] sm:text-[32px] text-center">
+            Meet Your Supporting Care Team
+          </h2>
+          <p className="mt-4 mb-10 max-w-2xl mx-auto text-center text-[#555555] font-Matangi-Regular text-base leading-relaxed">
+            Working alongside Dr. Adeel Khaleel, our dedicated care team provides clinical support, patient education and care coordination throughout your treatment and recovery.
+          </p>
 
           <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {teamMembers.map((member) => (
@@ -192,9 +197,9 @@ export default function MeetTheTeamSection() {
                   />
                 </div>
                 <div className="p-6">
-                  <h4 className="text-[#333] font-Matangi-Bold text-lg">
+                  <h3 className="text-[#333] font-Matangi-Bold text-lg">
                     {member.name}
-                  </h4>
+                  </h3>
                   <p className="text-[#8E6C36] font-Matangi-Bold text-sm uppercase tracking-wide mt-1">
                     {member.role}
                   </p>

@@ -10,8 +10,8 @@ export default function TravelingForSurgeryPage() {
       <Header />
       <InnerPageBanner
         eyebrow="Coming From Out Of Town"
-        title="Traveling For Surgery"
-        description="What to know when planning your trip to Frisco, Texas for a consultation or procedure."
+        title="Traveling for Spine Surgery in Frisco, TX"
+        description="Plan your visit with confidence, from arranging transportation and accommodations to preparing for your consultation, surgical procedure and recovery away from home."
       />
       <TravelingForSurgerySection />
       <ContactCTASection />

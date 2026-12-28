@@ -10,8 +10,8 @@ export default function PreOperationPage() {
       <Header />
       <InnerPageBanner
         eyebrow="Getting Ready"
-        title="Pre Operation"
-        description="Everything you need to know and prepare in the days leading up to your surgery."
+        title="Preoperative Preparation for Spine Surgery"
+        description="Understand the essential steps before your surgery, from medical evaluations and preoperative instructions to practical preparations for your procedure and recovery."
       />
       <PreOperationSection />
       <ContactCTASection />

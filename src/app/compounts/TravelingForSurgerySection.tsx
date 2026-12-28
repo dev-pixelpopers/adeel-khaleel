@@ -8,23 +8,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 const travelInfo = [
   {
-    title: "Dallas/Fort Worth International (DFW)",
+    title: "Dallas/Fort Worth International Airport (DFW)",
     description:
-      "The closest major airport, roughly 30 minutes from our Frisco office, with the widest range of domestic and international flights.",
+      "Approximately 30 minutes from our Frisco office, DFW offers an extensive selection of domestic and international flights, making it a convenient option for patients traveling from farther away.",
   },
   {
-    title: "Dallas Love Field (DAL)",
+    title: "Dallas Love Field Airport (DAL)",
     description:
-      "A convenient alternative for domestic travelers, located about 35 minutes from our office.",
+      "Approximately 35 minutes from our Frisco office, DAL offers domestic flight connections and convenient access to local transportation, making it a practical alternative for patients traveling within the United States.",
   },
 ];
 
 const planningTips = [
-  "Plan to arrive at least one day before any scheduled testing or surgery.",
-  "Arrange local transportation in advance, such as a rental car or rideshare.",
-  "Ask our team for guidance on nearby extended-stay accommodations.",
-  "Confirm your expected length of stay based on your recovery plan.",
-  "Bring copies of your imaging, medical records, and a list of current medications.",
+  "Plan to arrive at least one day before scheduled testing or surgery, unless instructed otherwise.",
+  "Arrange local transportation and confirm your postoperative transportation requirements in advance.",
+  "Contact our team for guidance on nearby accommodations suitable for extended stays.",
+  "Confirm your expected length of stay and obtain medical clearance before traveling home.",
+  "Bring relevant diagnostic imaging, medical records and an updated list of medications.",
 ];
 
 export default function TravelingForSurgerySection() {
@@ -69,12 +69,11 @@ export default function TravelingForSurgerySection() {
       className="w-full bg-white py-20 px-6 md:px-12 select-none"
     >
       <div className="max-w-[1100px] mx-auto">
-        <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] mb-4 text-center">
-          Getting Here
+        <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] leading-tight text-center text-balance mb-5">
+          Travel Information for Out-of-Town Spine Surgery Patients
         </h2>
         <p className="text-[#555555] font-Matangi-Regular text-base leading-relaxed text-center max-w-2xl mx-auto mb-12">
-          We welcome patients from across the region and beyond. Here is what
-          to know when planning your trip to our Frisco office.
+          We welcome patients from across Texas and beyond. With convenient access to major airports and local transportation, planning your visit to our Frisco office begins with choosing the travel arrangements that best suit your needs.
         </p>
 
         <div
@@ -100,9 +99,12 @@ export default function TravelingForSurgerySection() {
           ))}
         </div>
 
-        <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] mb-8 text-center">
+        <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] leading-tight text-center text-balance mb-5">
           Planning Your Visit
         </h2>
+        <p className="text-[#555555] font-Matangi-Regular text-base leading-relaxed text-center max-w-2xl mx-auto mb-10">
+          When arranging spine surgery for traveling patients, careful coordination of appointments, accommodations, transportation and postoperative support is essential. Consider the following recommendations when preparing for your visit.
+        </p>
 
         <div ref={tipsRef} className="max-w-2xl mx-auto space-y-4">
           {planningTips.map((tip) => (

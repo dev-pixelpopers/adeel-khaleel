@@ -48,7 +48,17 @@ const infoItems = [
   },
 ];
 
-export default function ContactCTASection() {
+interface ContactCTASectionProps {
+  title?: string;
+  description?: string;
+  buttonLabel?: string;
+}
+
+export default function ContactCTASection({
+  title = "Make an Informed Decision About Your Spine Health",
+  description = "Schedule a consultation with Dr. Khaleel to discuss your symptoms, understand your condition, explore available treatment options and determine the appropriate next steps for your care.",
+  buttonLabel = "Schedule Your Consultation",
+}: ContactCTASectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -94,17 +104,16 @@ export default function ContactCTASection() {
             Get In Touch
           </span>
           <h2 className="mt-4 text-[#545454] font-Adorage uppercase text-[32px] sm:text-[42px] md:text-[48px] leading-[1.05] tracking-tight">
-            Ready To Take The Next Step?
+            {title}
           </h2>
           <p className="mt-5 text-[#555555] font-Matangi-Regular text-lg sm:text-xl leading-relaxed">
-            Reach out to schedule a consultation with Dr. Khaleel and start
-            your path toward lasting relief.
+            {description}
           </p>
 
           <div className="mt-8">
             <a href="/contact">
               <button className="px-8 py-3.5 rounded-full bg-[#8E6C36] text-white font-Matangi-Bold text-base sm:text-lg tracking-wide shadow-md cursor-pointer transition-transform duration-300 hover:scale-105">
-                Book Your Appointment
+                {buttonLabel}
               </button>
             </a>
           </div>

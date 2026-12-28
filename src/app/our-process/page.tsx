@@ -10,8 +10,8 @@ export default function OurProcessPage() {
       <Header />
       <InnerPageBanner
         eyebrow="From Start To Recovery"
-        title="Our Process"
-        description="A clear, step-by-step look at what to expect from your first consultation through long-term recovery."
+        title="Spine Consultation and Treatment Process"
+        description="Understand each stage of your care, from your initial consultation and diagnostic assessment to individualized treatment, rehabilitation and ongoing recovery support."
       />
       <OurProcessSection />
       <ContactCTASection />

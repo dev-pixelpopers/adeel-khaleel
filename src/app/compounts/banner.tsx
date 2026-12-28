@@ -268,11 +268,12 @@ export default function Banner() {
 
           <div ref={rightTextRef} className="absolute max-[1024px]:left-5 bottom-0 md:bottom-10 lg:right-0 xl:right-0 2xl:right-[20px] min-[1900px]:right-[50px] lg:bottom-20 2xl:bottom-20 3xl:bottom-50 z-20 max-w-xs md:max-w-sm lg:max-w-xs 2xl:max-w-md text-white space-y-4 pr-2">
             <h2 className="text-[22px] md:text-3xl min-[900px]:text-[38px] lg:text-3xl font-Matangi-Bold tracking-wider uppercase ">
-              SPINE SURGERY SPECIALIST <br /> IN DALLAS
+              Orthopedic Spine Surgeon Serving Dallas & Fort Worth
+
             </h2>
 
             <p className="text-[16px] hidden lg:block font-Matangi-Regular text-white/90 leading-relaxed tracking-wide">
-              For over a decade, Mohammed Khaleel, MD has been a respected spine surgeon in the Dallas and Fort Worth areas, specializing in minimally invasive procedures and complex deformity corrections.
+              With over a decade of experience, Dr. Khaleel specializes in minimally invasive spine surgery and complex spinal deformity correction. His approach focuses on understanding each patient's condition and developing personalized treatment plans to support mobility, function and quality of life.
             </p>
           </div>
         </div>

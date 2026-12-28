@@ -11,43 +11,37 @@ const processSteps = [
     id: "01",
     title: "Initial Consultation",
     description:
-      "We start by listening. A thorough review of your symptoms, imaging, and medical history helps us understand your condition and goals.",
+      "We begin by understanding your symptoms, medical history, previous treatments and personal goals to establish a clear direction for your spine care.",
   },
   {
     id: "02",
-    title: "Diagnostic Evaluation",
+    title: "Spine Diagnostic Evaluation",
     description:
-      "Advanced imaging and diagnostic testing pinpoint the exact source of your pain, so treatment is targeted, not guesswork.",
+      "A comprehensive clinical assessment, supported by appropriate imaging and diagnostic testing, helps identify the underlying cause of your symptoms and guide treatment decisions.",
   },
   {
     id: "03",
-    title: "Personalized Treatment Plan",
+    title: "Personalized Spine Treatment Plan",
     description:
-      "Whether surgical or non-operative, your plan is built around your specific condition, lifestyle, and recovery goals.",
+      "Your treatment plan is developed around your diagnosis, lifestyle and recovery goals, considering both surgical and non-surgical options based on your individual needs.",
   },
   {
     id: "04",
-    title: "Pre-Operative Preparation",
+    title: "Preoperative Preparation",
     description:
-      "If surgery is recommended, preoperative testing and medical clearance ensure you're fully prepared before your procedure.",
+      "If surgery is recommended, necessary medical evaluations, preoperative testing and detailed preparation instructions help you prepare for your scheduled procedure.",
   },
   {
     id: "05",
     title: "Surgery or Treatment",
     description:
-      "Your procedure is performed at an accredited partner facility by Dr. Khaleel and a dedicated surgical team.",
+      "Your recommended treatment is carried out according to your individualized care plan, with surgical procedures performed by Dr. Khaleel and his dedicated team.",
   },
   {
     id: "06",
     title: "Recovery & Rehabilitation",
     description:
-      "A guided recovery plan, including physical therapy where needed, supports a full and lasting return to daily life.",
-  },
-  {
-    id: "07",
-    title: "Long-Term Follow-Up",
-    description:
-      "We stay involved well after treatment, with ongoing check-ins to monitor your progress and long-term spine health.",
+      "A structured recovery plan, including physical therapy when appropriate, focuses on restoring mobility, improving physical function and supporting your gradual return to everyday activities.",
   },
 ];
 
@@ -178,6 +172,9 @@ export default function OurProcessSection() {
       className="w-full bg-white py-20 px-6 md:px-12 select-none"
     >
       <div className="max-w-[1000px] mx-auto">
+        <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] leading-tight text-center text-balance mb-14">
+          Your Care Journey, Step by Step
+        </h2>
         <div ref={listRef} className="relative">
           <div className="process-line absolute left-1/2 -translate-x-1/2 top-2 bottom-2 w-[2px] bg-[#EBE3C8]" />
 

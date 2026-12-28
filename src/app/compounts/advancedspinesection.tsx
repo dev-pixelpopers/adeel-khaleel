@@ -16,7 +16,7 @@ export default function AdvancedSpineSection({ standalone = false }: { standalon
 
     useGSAP(() => {
         const isMobile = window.innerWidth < 768;
-        gsap.set(sectionRef.current,{overflowY: "hidden"})
+        gsap.set(sectionRef.current, { overflowY: "hidden" })
         gsap.set(headingRef.current, {
             x: 100,
             opacity: 0
@@ -54,8 +54,8 @@ export default function AdvancedSpineSection({ standalone = false }: { standalon
             opacity: 1,
             duration: 1,
         }, "<")
-        
-        tl.to(sectionRef.current,{overflowY: "auto"})
+
+        tl.to(sectionRef.current, { overflowY: "auto" })
 
     });
 
@@ -80,7 +80,7 @@ export default function AdvancedSpineSection({ standalone = false }: { standalon
                             opacity: 0
                         }}
                     >
-                        Dr. Khaleel is dedicated to providing top-tier care for those facing challenges with their spine and musculoskeletal system. Whether you require operative or nonoperative treatment, you can count on our expertise to guide you toward recovery.
+                        Finding the right backbone specialist doctor begins with understanding your condition and available treatment options. Dr. Khaleel provides comprehensive care for spinal and musculoskeletal conditions, offering both surgical and non-surgical treatment approaches based on your diagnosis, individual needs and long-term health goals.
                     </p>
                 </div>
             </div>
