@@ -12,28 +12,28 @@ const approachData = [
     title: "MINIMALLY INVASIVE SURGERY",
     description:
       "Smaller incisions and specialized instruments allow for faster recovery, less pain, and minimal scarring for eligible spine conditions.",
-    image: "/service-2.png",
+    image: "/minimally-invasive.jpeg",
   },
   {
     id: 2,
     title: "COMPLEX DEFORMITY CORRECTION",
     description:
       "Advanced surgical planning to correct severe curvature and structural deformities of the spine with precision.",
-    image: "/service-3.png",
+    image: "/complex-deformity.png",
   },
   {
     id: 3,
     title: "SPINAL FUSION",
     description:
       "Stabilizing damaged vertebrae to relieve pain and restore function in cases of instability or degeneration.",
-    image: "/service-1.png",
+    image: "/spinal-fusion.jpeg",
   },
   {
     id: 4,
     title: "REVISION SPINE SURGERY",
     description:
       "Specialized care for patients requiring correction or improvement of a previous spine surgery.",
-    image: "/service-4.png",
+    image: "/minimally-invasive-surgery.jpeg",
   },
 ];
 
@@ -101,8 +101,8 @@ export default function SurgicalApproachPage() {
                 </h4>
                 <div
                   className={`relative overflow-hidden w-full ${isOpen
-                      ? "max-h-[200px] mt-3 duration-900 delay-300 opacity-100"
-                      : "max-h-0 duration-300 opacity-0"
+                    ? "max-h-[200px] mt-3 duration-900 delay-300 opacity-100"
+                    : "max-h-0 duration-300 opacity-0"
                     }`}
                 >
                   <p className="text-white/90 font-Matangi-Regular text-sm md:text-base leading-relaxed max-w-md">

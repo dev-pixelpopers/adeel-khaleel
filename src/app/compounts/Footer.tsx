@@ -33,9 +33,8 @@ export default function Footer() {
                             Social Media
                         </h3>
                         <ul className="space-y-7 font-Matangi-Bold text-base sm:text-xl min-[900px]:text-2xl lg:text-lg xl:text-xl text-white/90">
-                            <li><a href="#" className="hover:text-white transition-colors">Linked In</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">Instagram</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">Twitter</a></li>
+                            <li><a href="https://www.linkedin.com/in/mohammed-adeel-khaleel-1a6b81153" className="hover:text-white transition-colors">Linked In</a></li>
+                            <li><a href="https://www.instagram.com/spinedrkhaleel/" className="hover:text-white transition-colors">Instagram</a></li>
                         </ul>
                     </div>
 
@@ -57,10 +56,10 @@ export default function Footer() {
 
                     <div>
                         <h3 className="font-Adorage text-[28px] sm:text-4xl min-[900px]:text-5xl lg:text-4xl mb-4">
-                            Social Media
+                            Stay Connected
                         </h3>
                         <p className="font-Matangi-Regular text-sm sm:text-lg min-[900px]:text-xl lg:text-base xl:text-lg leading-relaxed text-white/85 max-w-[91%]">
-                            Join our community Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas accumsan, mi id tristique finibus, risus dui pretium ante, sed finibus tellus elit eu metus. Vestibulum quis magna at turpis suscipit sodales. Praesent quis neque urna. Nulla laoreet purus nulla, a imperdiet tortor rutrum ac. Nullam vulputate nibh ac leo.
+                            Join our community for insights on back pain, spinal injuries and spine care. Learn about the conditions we treat and the surgical and non-surgical options available to support your spinal health.
                         </p>
                     </div>
 
@@ -98,7 +97,7 @@ export default function Footer() {
                         <div className="rounded flex items-center justify-center h-14">
                             <img src="/footer-logo (5).png" alt="American Academy of Orthopaedic Surgeons" className="w-full h-full object-cover" />
                         </div>
-   
+
                         <div className="rounded flex items-center justify-center h-14">
                             <img src="/footer-logo (2).png" alt="NASS" className="w-full h-full object-cover" />
                         </div>

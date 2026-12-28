@@ -68,7 +68,7 @@ export default function AdvancedSpineSurgery({ standalone = false }: { standalon
                             opacity: 0
                         }}
                     >
-                        <h2 className="text-[55px] 3xs:text-[60px] xs:text-[70px] min-[500px]:text-[80px] sm:text-[90px] md:text-[120px] min-[900px]:text-[130px] lg:text-[140px] xl:text-[200px] 2xl:text-[210px] 3xl:text-[250px] font-normal leading-[0.85] lg:text-6xl">
+                        <h2 className="text-[55px] 3xs:text-[60px] xs:text-[70px] min-[500px]:text-[80px] sm:text-[90px] md:text-[120px] min-[900px]:text-[130px] lg:text-[140px] xl:text-[200px] 2xl:text-[210px] 3xl:text-[250px] font-normal leading-[1] lg:text-6xl">
                             ADVANCED
                         </h2>
                         <h3 className="text-[30px] 3xs:text-[35px] xs:text-[40px] min-[500px]:text-[50px] sm:text-[56px] md:text-[66px] min-[900px]:text-[74px] lg:text-[80px] xl:text-[90px] 3xl:text-[120px] font-normal leading-none">

@@ -99,13 +99,13 @@ export default function ReclaimLifeSection() {
     <>
       <div ref={containerRef} className="relative w-full ">
         <section
-          className="relative w-full h-[50vh] sm:h-[80vh] lg:h-[100vh] xl:h-dvh bg-cover bg-center bg-no-repeat flex items-center justify-center py-16 px-5 sm:py-20 sm:px-8 md:px-12 text-center select-none overflow-hidden xl:min-h-dvh  mt-[-7%]"
+          className="relative w-full min-h-[50vh] sm:min-h-[80vh] lg:min-h-[100vh] xl:min-h-dvh bg-cover bg-center bg-no-repeat flex items-center justify-center py-16 px-5 sm:py-20 sm:px-8 md:px-12 text-center select-none overflow-hidden xl:min-h-dvh  mt-[-7%]"
           style={{ backgroundImage: "url('/reclaimlife-bg.png')" }}
         >
           <div ref={sectionRef} className="relative top-0 mx-auto flex flex-col items-center justify-center z-10 pt-[20px] sm:pt-[100px] md:pt-[130px] lg:pt-[130px] xl:pt-[200px]">
             <h2
               ref={headingRef}
-              className="text-white font-Adorage uppercase text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[46px] md:text-[56px] min-[900px]:text-[75px] lg:text-[70px] xl:text-[90px] 2xl:text-[110px] 3xl:text-[130px] max-w-[360px] sm:max-w-[600px] md:max-w-[800px] lg:max-w-[1100px] xl:max-w-[1400px] 2xl:max-w-[1600px] font-normal leading-[1.05] drop-shadow-[0_4px_0px_#00000066]"
+              className="text-white font-Adorage uppercase text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[46px] md:text-[56px] min-[900px]:text-[75px] lg:text-[70px] xl:text-[90px] 2xl:text-[110px] max-w-[360px] sm:max-w-[600px] md:max-w-[800px] lg:max-w-[1100px] xl:max-w-[1400px] 2xl:max-w-[1600px] font-normal leading-[1.05] drop-shadow-[0_4px_0px_#00000066]"
             >
               Take the Next Step Toward <br className="hidden sm:block" /> Better Spine Health
             </h2>
