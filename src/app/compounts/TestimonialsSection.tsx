@@ -3,6 +3,7 @@ import React, { useMemo, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { fpx, MEDIA } from "./fluid";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,10 +98,10 @@ export default function TestimonialsSection() {
   // Compute dynamic positions: keep first 4 fixed, space subsequent cards by >double card height (800px)
   const cardStyles = useMemo(() => {
     const initialPositions: React.CSSProperties[] = [
-      { top: "52px", left: "40.5%" },
-      { top: "370px", right: "5%" },
-      { top: "490px", left: "1%" },
-      { top: "750px", left: "35%" },
+      { top: "3.25rem", left: "40.5%" },
+      { top: "23.125rem", right: "5%" },
+      { top: "30.625rem", left: "1%" },
+      { top: "46.875rem", left: "35%" },
     ];
 
     const xVariations: React.CSSProperties[] = [
@@ -115,10 +116,11 @@ export default function TestimonialsSection() {
     return testimonials.map((_, i) => {
       if (i < 4) return initialPositions[i];
 
-      // Double testimonial size vertical spacing: 800px gap per subsequent card
+      // Double testimonial size vertical spacing: 800px gap per subsequent card.
+      // In rem (1rem = 16px at 1920) so the layout scales with the screen.
       const topValue = 1550 + (i - 4) * 800;
       return {
-        top: `${topValue}px`,
+        top: `${topValue / 16}rem`,
         ...xVariations[(i - 4) % xVariations.length],
       };
     });
@@ -128,44 +130,60 @@ export default function TestimonialsSection() {
     () => {
       if (!outerContainerRef.current || !cardsTrackRef.current) return;
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: outerContainerRef.current,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1,
-        },
+      const track = cardsTrackRef.current;
+      const scrollTrigger = {
+        trigger: outerContainerRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 1.5,
+        invalidateOnRefresh: true,
+      };
+      const mm = gsap.matchMedia();
+
+      // Desktop: scattered cards stream UP across the large vertical distance
+      // (5000px of the 1920 design, scaled to the current screen)
+      mm.add(MEDIA.desktop, () => {
+        gsap.timeline({ scrollTrigger }).to(track, {
+          y: () => -fpx(5000),
+          ease: "none",
+        });
       });
 
-      // Scrub cards stream smoothly UP across the large vertical distance
-      tl.to(cardsTrackRef.current, {
-        y: "-5000px",
-        ease: "none",
+      // Phones & tablets: the cards are one column. Start it just below the
+      // screen and move it by its real height, so the last card leaves the
+      // top exactly when the section's scroll ends.
+      mm.add(MEDIA.belowDesktop, () => {
+        const area = () => track.parentElement?.clientHeight ?? window.innerHeight;
+        gsap.timeline({ scrollTrigger }).fromTo(
+          track,
+          { y: () => area() },
+          { y: () => -track.offsetHeight, ease: "none" }
+        );
       });
     },
     { scope: outerContainerRef }
   );
 
   return (
-    <div ref={outerContainerRef} className="relative w-full h-[250vh] xs:h-[300vh] min-[500px]:h-[200vh] sm:h-[200vh] md:h-[300vh] lg:h-[450vh] xl:h-[650vh]">
+    <div ref={outerContainerRef} className="relative w-full h-[500vh] xs:h-[500vh] min-[500px]:h-[450vh] sm:h-[450vh] md:h-[520vh] lg:h-[630vh] xl:h-[910vh] fluid:h-[910vh]">
       <section
         ref={sectionRef}
         className="sticky top-0 w-full h-dvh bg-white py-20 overflow-hidden select-none"
       >
-        <div className="max-w-[1600px] mx-auto h-full relative flex flex-col justify-center items-center md:px-5 lg:px-0">
+        <div className="max-w-[1600px] fluid:max-w-[100rem] mx-auto h-full relative flex flex-col justify-center items-center md:px-5 lg:px-0">
           {/* Background Heading */}
           <div className="w-full text-center flex  items-center justify-center text-[#4A4A4A] font-Adorage uppercase z-0 pointer-events-none ">
-            <h2 className="text-[50px] xs:text-[70px] sm:text-[120px] md:text-[150px] lg:text-[180px] xl:text-[230px] lg:leading-[300px] font-normal">
+            <h2 className="text-[50px] xs:text-[70px] sm:text-[120px] md:text-[150px] lg:text-[180px] xl:text-[230px] fluid:text-[14.375rem] lg:leading-[300px] fluid:leading-[18.75rem] font-normal">
               WHAT THEY ARE SAYING
             </h2>
           </div>
 
           {/* Dynamically Positioned Testimonial Cards Stream */}
-          <div ref={cardsTrackRef} className=" absolute inset-0 z-10 max-[1280px]:flex flex-col gap-y-10 justify-center items-center max-[1280px]:h-max" >
+          <div ref={cardsTrackRef} className=" absolute inset-0 z-10 max-[1280px]:flex flex-col gap-y-10 justify-center items-center max-[1280px]:h-max fluid:block fluid:h-auto" >
             {testimonials.map((item, index) => (
               <div
                 key={item.id}
-                className="xl:absolute h-[270px] w-[300px] 2xs:h-[280px] 2xs:w-[340px] md:w-[500px] md:h-[380px] lg:h-[350px] xl:w-[320px] xl:h-[270px]  flex flex-col justify-between p-6 rounded-2xl shadow-sm border border-[#EBE3C8]"
+                className="xl:absolute fluid:absolute h-[270px] w-[300px] 2xs:h-[280px] 2xs:w-[340px] md:w-[500px] md:h-[380px] lg:h-[350px] xl:w-[320px] xl:h-[270px] fluid:w-[max(20rem,293px)] fluid:h-auto fluid:min-h-[16.875rem] fluid:gap-[1rem] flex flex-col justify-between p-6 rounded-2xl shadow-sm border border-[#EBE3C8]"
                 style={{
                   ...cardStyles[index],
                   background:
@@ -173,7 +191,7 @@ export default function TestimonialsSection() {
                 }}
               >
                 <div >
-                <p className="text-[#404040] font-Matangi-Regular text-[14px] xl:text-[12px] md:text-xl leading-relaxed ">
+                <p className="text-[#404040] font-Matangi-Regular text-[14px] xl:text-[12px] md:text-xl fluid:text-[max(0.75rem,11px)] leading-relaxed ">
                   {item.text}
                 </p>
               </div>
@@ -203,10 +221,10 @@ export default function TestimonialsSection() {
                     className="w-10 h-10 rounded-full object-cover border border-[#DCD3B2]"
                   />
                   <div>
-                    <h4 className="text-[#000] font-Matangi-Bold text-[12px] leading-tight">
+                    <h4 className="text-[#000] font-Matangi-Bold text-[12px] fluid:text-[max(0.75rem,11px)] leading-tight">
                       {item.name}
                     </h4>
-                    <p className="text-[#000] font-Matangi-Regular text-[10px]">
+                    <p className="text-[#000] font-Matangi-Regular text-[10px] fluid:text-[max(0.625rem,10px)]">
                       {item.role}
                     </p>
                   </div>

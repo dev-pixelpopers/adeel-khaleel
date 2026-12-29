@@ -142,7 +142,7 @@ export default function Services() {
           trigger: outerContainerRef.current,
           start: "top top",
           end: `bottom bottom`,
-          scrub: 1,
+          scrub: 1.5,
         },
       });
 
@@ -322,28 +322,28 @@ export default function Services() {
   );
 
   return (
-    <div ref={outerContainerRef} className="relative w-full h-[350vh] min-[500px]:h-[430vh] sm:h-[950vh] xl:h-[600vh]">
-      <div className="sticky top-25 md:top-0 lg:top-10 xl:top-0 z-10 w-full min-h-dvh overflow-hidden">
+    <div ref={outerContainerRef} data-services-track className="relative w-full h-[490vh] min-[500px]:h-[600vh] sm:h-[1330vh] xl:h-[840vh] fluid:h-[840vh]">
+      <div className="sticky top-25 max-sm:top-[76px] 2xs:max-sm:top-[86px] xs:max-sm:top-[91px] md:top-0 lg:top-10 xl:top-0 fluid:top-0 z-10 w-full min-h-dvh overflow-hidden">
         <section
           ref={sectionRef}
           className="relative w-full h-full bg-white sm:pt-30 md:pt-35 lg:pt-10 flex items-end flex-col"
         >
           <div
-            className="relative w-full mx-auto flex flex-row gap-6 pl-5 pr-5 pt-5 md:gap-10 md:pl-10 md:pr-10 lg:gap-16 lg:pl-16 lg:pr-10 xl:gap-24 2xl:pl-[140px] xl:pr-0">
+            className="relative w-full mx-auto flex flex-row gap-6 pl-5 pr-5 pt-5 md:gap-10 md:pl-10 md:pr-10 lg:gap-16 lg:pl-16 lg:pr-10 xl:gap-24 2xl:pl-[140px] xl:pr-0 fluid:gap-24 fluid:pl-[8.75rem] fluid:pr-0">
             <div className="absolute bottom-0 h-[80%] left-0 w-full" style={{
               background:
                 "linear-gradient(-90deg,rgba(84, 84, 84, 0.2) 0%, rgba(219, 236, 239, 0) 77.88%)",
             }}>
             </div>
-            <div className="relative w-full flex flex-col lg:flex-row items-center justify-between mb-[150px]">
+            <div className="relative w-full flex flex-col lg:flex-row items-center justify-between mb-[150px] max-sm:mb-0 fluid:mb-[9.375rem]">
               <div className="w-full lg:w-1/2 flex flex-col justify-center pr-0 lg:pr-8 z-10">
                 {/* Numbers horizontal track */}
-                <div className="overflow-hidden w-[140px] sm:w-[160px] md:w-[180px] min-[900px]:w-[250px] lg:w-[200px] xl:w-[250px] 3xl:w-[210px] mt-[4%]">
+                <div className="overflow-hidden w-[140px] sm:w-[160px] md:w-[180px] min-[900px]:w-[250px] lg:w-[200px] xl:w-[250px] 3xl:w-[210px] fluid:w-[13.125rem] mt-[4%]">
                   <div ref={numbersWrapperRef} className="flex flex-row w-full h-full">
                     {servicesData.map((item, index) => (
                       <div key={index} className="w-full h-full shrink-0">
                         <span
-                          className="text-[75px] 2xs:text-[90px] xs:text-[100px] sm:text-[120px] md:text-[140px] min-[900px]:text-[170px] lg:text-[120px] xl:text-[200px] font-Adorage text-[#54545420] leading-none shrink-0 w-full lg:pr-[100px] pr-5"
+                          className="text-[75px] 2xs:text-[90px] xs:text-[100px] sm:text-[120px] md:text-[140px] min-[900px]:text-[170px] lg:text-[120px] xl:text-[200px] fluid:text-[12.5rem] font-Adorage text-[#54545420] leading-none shrink-0 w-full lg:pr-[100px] fluid:pr-[6.25rem] pr-5"
                         >
                           {item.id}
                         </span>
@@ -357,7 +357,7 @@ export default function Services() {
                   <div ref={titlesWrapperRef} className="grid w-full">
                     {servicesData.map((item, index) => (
                       <div key={index} className="col-start-1 row-start-1 flex items-end" style={{ transform: `translateY(${index * 100}%)` }}>
-                        <h3 className="text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[38px] md:text-[44px] min-[900px]:text-[50px] lg:text-[40px] xl:text-[clamp(40px,7.2vh,60px)] font-Adorage uppercase text-[#545454] leading-tight text-balance">
+                        <h3 className="text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[38px] md:text-[44px] min-[900px]:text-[50px] lg:text-[40px] xl:text-[clamp(40px,7.2vh,60px)] fluid:text-[3.75rem] font-Adorage uppercase text-[#545454] leading-tight text-balance">
                           {item.title}
                         </h3>
                       </div>
@@ -366,11 +366,11 @@ export default function Services() {
                 </div>
 
                 {/* Descriptions vertical track: sized to the longest slide, top-aligned under the title */}
-                <div className="overflow-hidden grid w-full mt-3 md:mt-4 xl:mt-6">
+                <div className="overflow-hidden grid w-full mt-3 md:mt-4 xl:mt-6 fluid:mt-6">
                   <div ref={descriptionsWrapperRef} className="grid w-full">
                     {servicesData.map((item, index) => (
                       <div key={index} className="col-start-1 row-start-1 flex items-start" style={{ transform: `translateY(${index * 100}%)` }}>
-                        <p className="text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-2xl min-[900px]:text-3xl lg:text-[24px] xl:text-[clamp(18px,min(1.9vw,3.7vh),35px)] text-[#545454] font-Matangi-Regular leading-relaxed pt-2" >
+                        <p className="text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-2xl min-[900px]:text-3xl lg:text-[24px] xl:text-[clamp(18px,min(1.9vw,3.7vh),35px)] fluid:text-[2.1875rem] text-[#545454] font-Matangi-Regular leading-relaxed pt-2" >
                           <ServiceDescription {...item} />
                         </p>
                       </div>
@@ -393,7 +393,7 @@ export default function Services() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="object-cover w-[280px] h-[320px] sm:w-[340px] sm:h-[400px] md:w-[420px] md:h-[500px] min-[900px]:w-[450px] min-[900px]:h-[620px] lg:w-[420px] lg:h-[520px] xl:w-[700px] xl:h-[750px] mt-10 lg:mt-[100px]"
+                        className="object-cover w-[280px] h-[320px] max-sm:h-[clamp(190px,calc(100dvh-460px),320px)] max-sm:w-auto max-sm:aspect-[7/8] sm:w-[340px] sm:h-[400px] md:w-[420px] md:h-[500px] min-[900px]:w-[450px] min-[900px]:h-[620px] lg:w-[420px] lg:h-[520px] xl:w-[700px] xl:h-[750px] fluid:w-[43.75rem] fluid:h-[46.875rem] mt-10 max-sm:mt-6 lg:mt-[100px] fluid:mt-[6.25rem]"
                       />
                     </div>
                   </div>

@@ -61,14 +61,14 @@ export default function FAQSection({
 
   return (
     <section
-      className={`relative w-full min-h-[700px] bg-cover bg-center bg-no-repeat py-18 px-10 md:px-16 lg:px-35 select-none flex flex-col items-center justify-center ${isLight ? "bg-white" : ""
+      className={`relative w-full min-h-[700px] fluid:min-h-[43.75rem] bg-cover bg-center bg-no-repeat py-18 px-10 md:px-16 lg:px-35 select-none flex flex-col items-center justify-center ${isLight ? "bg-white" : ""
         }`}
       style={isLight ? undefined : { backgroundImage: "url('/reclaimlife-bg.png')" }}
     >
       <div className="w-full mx-auto flex flex-col items-center">
 
         <h2
-          className={`font-Adorage uppercase text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[45px] md:text-[60px] lg:text-[70px] xl:text-[82px] font-normal tracking-wide text-center text-balance leading-tight mb-12 ${isLight
+          className={`font-Adorage uppercase text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[45px] md:text-[60px] lg:text-[70px] xl:text-[82px] fluid:text-[5.125rem] font-normal tracking-wide text-center text-balance leading-tight mb-6 md:mb-12 ${isLight
               ? "text-[#545454]"
               : "text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.2)]"
             }`}
@@ -83,15 +83,15 @@ export default function FAQSection({
             return (
               <div
                 key={index}
-                className="w-full transition-colors duration-200 border-b"
+                className="w-full transition-colors duration-200 border-b max-md:mb-4"
                 style={gradientBorderStyle}
               >
                 <button
                   onClick={() => toggleAccordion(index)}
-                  className="w-full flex items-center justify-between py-6 text-left focus:outline-none group cursor-pointer"
+                  className="w-full flex items-center justify-between py-3 md:py-6 text-left focus:outline-none group cursor-pointer"
                 >
                   <span
-                    className={`font-Matangi-Medium text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-[30px] lg:text-[36px] font-normal tracking-wide pr-4 ${isLight ? "text-[#333]" : "text-white"
+                    className={`font-Matangi-Medium text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-[30px] lg:text-[36px] fluid:text-[2.25rem] font-normal tracking-wide pr-4 ${isLight ? "text-[#333]" : "text-white"
                       }`}
                   >
                     {faq.question}
@@ -114,7 +114,7 @@ export default function FAQSection({
                 >
                   <div className="overflow-hidden">
                     <p
-                      className={`font-Matangi-Regular text-sm 2xs:text-base md:text-xl lg:text-[28px] font-light leading-relaxed pr-4 xs:pr-8 ${isLight ? "text-[#555555]" : "text-white/90"
+                      className={`font-Matangi-Regular text-sm 2xs:text-base md:text-xl lg:text-[28px] fluid:text-[1.75rem] font-light leading-relaxed pr-4 xs:pr-8 ${isLight ? "text-[#555555]" : "text-white/90"
                         }`}
                     >
                       {faq.answer}

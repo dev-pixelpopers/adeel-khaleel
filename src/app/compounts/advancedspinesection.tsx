@@ -5,6 +5,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger)
+import { fpx, MEDIA } from "./fluid";
 
 // standalone: used on inner pages (e.g. Surgery) where the home banner isn't driving the animation
 export default function AdvancedSpineSection({ standalone = false }: { standalone?: boolean }) {
@@ -15,48 +16,38 @@ export default function AdvancedSpineSection({ standalone = false }: { standalon
     const textRef = useRef<HTMLParagraphElement>(null);
 
     useGSAP(() => {
-        const isMobile = window.innerWidth < 768;
-        gsap.set(sectionRef.current, { overflowY: "hidden" })
-        gsap.set(headingRef.current, {
-            x: 100,
-            opacity: 0
-        }
-        );
-        gsap.set(textRef.current, {
-            x: -100,
-            opacity: 0
-        }
-        );
+        // Rebuilt automatically when the screen crosses the mobile breakpoint
+        const mm = gsap.matchMedia();
 
-        const tl = gsap.timeline({
-            scrollTrigger: standalone
-                ? {
-                    trigger: outerRef.current,
-                    start: "top 80%",
-                    toggleActions: "play none none none",
-                    // markers: true
-                }
-                : {
-                    trigger: sectionRef.current,
-                    start: isMobile ? "bottom 30%" : "+=300",
-                    end: isMobile ? "bottom bottom" : "bottom 40%",
-                    toggleActions: "play none none reverse",
-                    // markers: true
-                }
+        mm.add({ isMobile: MEDIA.mobile, isLarger: "(min-width: 768px)" }, (ctx) => {
+            const { isMobile } = ctx.conditions as { isMobile: boolean };
+
+            gsap.set(sectionRef.current, { overflowY: "hidden" });
+            gsap.set(headingRef.current, { x: () => fpx(100), opacity: 0 });
+            gsap.set(textRef.current, { x: () => fpx(-100), opacity: 0 });
+
+            const tl = gsap.timeline({
+                scrollTrigger: standalone
+                    ? {
+                        trigger: outerRef.current,
+                        start: "top 80%",
+                        toggleActions: "play none none none",
+                    }
+                    : {
+                        trigger: sectionRef.current,
+                        // 300px of the 1920 design, scaled to the current screen
+                        start: isMobile ? "bottom 30%" : () => `+=${fpx(300)}`,
+                        end: isMobile ? "bottom bottom" : "bottom 40%",
+                        toggleActions: "play none none reverse",
+                        invalidateOnRefresh: true,
+                    },
+            });
+
+            tl.to(headingRef.current, { x: 0, opacity: 1, duration: 1.3 })
+                .to(textRef.current, { x: 0, opacity: 1, duration: 1.3 }, "<");
+
+            tl.to(sectionRef.current, { overflowY: "auto" });
         });
-
-        tl.to(headingRef.current, {
-            x: 0,
-            opacity: 1,
-            duration: 1,
-        }).to(textRef.current, {
-            x: 0,
-            opacity: 1,
-            duration: 1,
-        }, "<")
-
-        tl.to(sectionRef.current, { overflowY: "auto" })
-
     });
 
     return (
@@ -68,14 +59,14 @@ export default function AdvancedSpineSection({ standalone = false }: { standalon
                             opacity: 0
                         }}
                     >
-                        <h2 className="text-[55px] 3xs:text-[60px] xs:text-[70px] min-[500px]:text-[80px] sm:text-[90px] md:text-[120px] min-[900px]:text-[130px] lg:text-[140px] xl:text-[200px] 2xl:text-[210px] 3xl:text-[250px] font-normal leading-[0.85] lg:text-6xl">
+                        <h2 className="text-[55px] 3xs:text-[60px] xs:text-[70px] min-[500px]:text-[80px] sm:text-[90px] md:text-[120px] min-[900px]:text-[130px] lg:text-[140px] xl:text-[200px] 2xl:text-[210px] 3xl:text-[250px] fluid:text-[15.625rem] font-normal leading-[0.85] lg:text-6xl">
                             ADVANCED
                         </h2>
-                        <h3 className="text-[30px] 3xs:text-[35px] xs:text-[40px] min-[500px]:text-[50px] sm:text-[56px] md:text-[66px] min-[900px]:text-[74px] lg:text-[80px] xl:text-[110px] 3xl:text-[120px] font-normal lg:leading-[90px]">
+                        <h3 className="text-[30px] 3xs:text-[35px] xs:text-[40px] min-[500px]:text-[50px] sm:text-[56px] md:text-[66px] min-[900px]:text-[74px] lg:text-[80px] xl:text-[110px] 3xl:text-[120px] fluid:text-[7.5rem] font-normal lg:leading-[90px] fluid:leading-[5.625rem]">
                             SPINE SOLUTIONS
                         </h3>
                     </div>
-                    <p ref={textRef} className=" max-w-[280px] 3xs:max-w-[350px] xs:max-w-[350px] min-[500px]:max-w-[480px] sm:max-w-[600px] md:max-w-[700px] min-[900px]:max-w-[800px] lg:max-w-[850px] xl:max-w-[89%] mt-8 md:mt-10 text-base 2xs:text-lg xs:text-xl sm:text-[28px] md:text-[30px] xl:text-[35px] 2xl:text-[30px] 3xl:text-[35px] text-[#555555] font-Matangi-Bold font-normal leading-[34px] md:leading-[44px] xl:leading-[65px] 2xl:leading-[50px] 3xl:leading-[65px] advanced-spine-paragraph"
+                    <p ref={textRef} className=" max-w-[280px] 3xs:max-w-[350px] xs:max-w-[350px] min-[500px]:max-w-[480px] sm:max-w-[600px] md:max-w-[700px] min-[900px]:max-w-[800px] lg:max-w-[850px] xl:max-w-[89%] fluid:max-w-[89%] mt-8 md:mt-10 text-base 2xs:text-lg xs:text-xl sm:text-[28px] md:text-[30px] xl:text-[35px] 2xl:text-[30px] 3xl:text-[35px] fluid:text-[2.1875rem] text-[#555555] font-Matangi-Bold font-normal leading-[34px] md:leading-[44px] xl:leading-[65px] 2xl:leading-[50px] 3xl:leading-[65px] fluid:leading-[4.0625rem] advanced-spine-paragraph"
                         style={{
                             opacity: 0
                         }}

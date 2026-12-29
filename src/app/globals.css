@@ -14,6 +14,30 @@
 }
 
 
+/* ------------------------------------------------------------------
+   Fluid desktop scaling
+   Pages that render an element with [data-fluid] (the homepage) scale
+   their whole desktop layout from the 1920px design: from 1024px up the
+   root font-size is 16px at 1920 wide and changes in proportion, capped
+   by viewport height (945px = a 1920x1080 screen minus browser chrome)
+   so short screens keep the composition. Desktop sizes are written in
+   rem with the `fluid:` variant, e.g. fluid:text-[18.75rem] = 300px @1920.
+   Other pages are unaffected until they add the marker.
+------------------------------------------------------------------- */
+@custom-variant fluid {
+  @media (width >= 64rem) {
+    html:has([data-fluid]) & {
+      @slot;
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  html:has([data-fluid]) {
+    font-size: min(calc(min(100vw, 2560px) / 120), calc(100dvh * 16 / 945));
+  }
+}
+
 @font-face {
   font-family: 'Adorage';
   src: url('/font/Adorage.otf') format('opentype');
@@ -74,61 +98,4 @@
   }
 }
 
-/* @media (max-width: 1600px) { 
-  .sub-header{
-    max-width: 1400px;
-    padding: 0px 16px;
-  }
-  .Main-Logo div{
-    padding: 0;
-  }
-}
-@media (max-width: 1440px) { 
-  .sub-header{
-    max-width: 1100px;
-    padding: 0px 16px;
-  }
-  .Main-Logo div{
-    width: 300px;
-    height: 80px;
-  }
-  .Main-Logo div img{
-    width: 100%;
-    height: 100%;
-  }
-  .booking a{
-    padding: 10px 10px;
-    font-size: 14px;
-  }
-  .nav-links-desktop a{
-    padding: 8px 14px;
-  }
-}
-@media (max-width: 1152px) { 
-  .sub-header{
-    max-width: 1000px;
-  }
-  .Main-Logo div{
-    width: 250px;
-    height: 70px;
-  }
-  .nav-links-desktop a{
-    padding: 8px 10px;
-    font-size: 15px;
-  }
-}
-@media (max-width: 1024px) { 
-  .sub-header{
-    max-width: 900px;
-  }
-  .Main-Logo div{
-    width: 250px;
-    height: 70px;
-  }
-  .nav-links-desktop a{
-    font-size: 12px;
-  }
-  .booking a{
-    font-size: 12px;
-  }
-} */
+

@@ -234,7 +234,7 @@ export default function Banner() {
       {/* SECTION 1 (BANNER): Sits on top (z-10) and pulls up over Section 2 initially */}
       <section
         ref={sectionRef}
-        className="relative z-10 w-full h-dvh lg:h-dvh bg-cover bg-center bg-no-repeat overflow-hidden flex items-end justify-center xl:px-[60px] 2xl:px-[120px] -mt-[100vh]"
+        className="relative z-10 w-full h-dvh max-lg:h-auto max-lg:min-h-dvh lg:h-dvh bg-cover bg-center bg-no-repeat overflow-hidden flex max-lg:flex-col items-end max-lg:items-center justify-center max-lg:justify-start max-lg:pt-[108px] md:max-lg:pt-[150px] min-[900px]:max-lg:pt-[185px] max-lg:pb-6 md:max-lg:pb-10 xl:px-[60px] 2xl:px-[120px] fluid:px-[7.5rem] -mt-[100vh] fluid:[--ex:max(0px,calc(100dvh-59.0625rem))] fluid:[--wx:max(0px,calc(364px-28rem))]"
         style={{ backgroundImage: "url('/banner-bg.jpg')" }}
       >
         <div className="absolute top-0 left-0 flex justify-center w-full">
@@ -242,39 +242,47 @@ export default function Banner() {
           <img ref={ellipseRef}
             src="/banner-ellipse.png"
             alt="Ellipse"
-            className="object-contain w-[50%] lg:w-auto lg:scale-50"
+            className="object-contain w-[50%] lg:w-auto fluid:w-[64.875rem] fluid:max-w-none lg:scale-50"
           />
         </div>
 
-        <div className="relative w-full lg:min-h-[720px] flex items-center justify-center">
-          <div className="absolute top-0 lg:inset-0 flex flex-col justify-start lg:justify-center z-0 lg:pt-2 min-[900px]:pl-10 lg:pl-0 xl:pt-[120px] max-[1300px]:px-5 max-[1024px]:w-full">
-            <h1 ref={headingRef} className="text-white text-left text-[45px] 3xs:text-[50px] 2xs:text-[65px] min-[500px]:text-[84px] sm:text-[80px] md:text-[120px] min-[900px]:text-[150px] lg:text-[174px] xl:text-[200px] 2xl:text-[250px] 3xl:text-[300px] font-Adorage font-normal lg:leading-[180px] lg:text-center drop-shadow-[0_4px_0px_#00000066]">
+        <div className="relative w-full lg:min-h-[720px] fluid:min-h-[45rem] flex max-lg:flex-col max-lg:flex-1 items-center justify-center max-lg:justify-start">
+          <div className="lg:absolute top-0 lg:inset-0 flex flex-col max-lg:items-center justify-start lg:justify-center z-0 lg:pt-2 lg:pl-0 xl:pt-[120px] max-[1300px]:px-5 max-[1024px]:w-full fluid:pt-[7.5rem] fluid:px-0 fluid:w-auto fluid:translate-y-[calc(var(--ex)*-0.75)]">
+            <h1 ref={headingRef} className="text-white text-center text-[56px] 3xs:text-[60px] 2xs:text-[72px] xs:text-[78px] min-[500px]:text-[96px] sm:text-[110px] md:text-[140px] min-[900px]:text-[160px] max-lg:leading-[1] lg:text-[174px] xl:text-[200px] 2xl:text-[250px] 3xl:text-[300px] fluid:text-[18.75rem] font-Adorage font-normal lg:leading-[180px] fluid:leading-[11.25rem] lg:text-center drop-shadow-[0_4px_0px_#00000066]">
               Mohammed
             </h1>
 
-            <div ref={leftTextRef} className="flex flex-col text-white text-2xl 2xs:text-[28px] xs:text-[32px] min-[500px]:text-[40px] sm:text-[46px] md:text-[70px] min-[900px]:text-[75px] lg:text-[70px] xl:text-[100px] 2xl:text-[120px] 3xl:text-[140px] font-Matangi-Light leading-[0.95] mt-4 xl:pl-1 drop-shadow-[0_4px_0px_#00000066]">
+            <div ref={leftTextRef} className="flex flex-col max-lg:flex-row max-lg:justify-center max-lg:gap-[0.35em] max-lg:tracking-[0.18em] text-white text-[19px] 2xs:text-[21px] xs:text-[23px] min-[500px]:text-[28px] sm:text-[32px] md:text-[40px] min-[900px]:text-[46px] lg:text-[70px] xl:text-[100px] 2xl:text-[120px] 3xl:text-[140px] fluid:text-[8.75rem] font-Matangi-Light leading-[0.95] mt-1 md:mt-3 lg:mt-4 xl:pl-1 fluid:pl-1 drop-shadow-[0_4px_0px_#00000066]">
               <span>ADEEL</span>
               <span>KHALEEL</span>
             </div>
           </div>
 
-          <div ref={mainBannerImage} className="relative z-10 flex justify-end w-full min-[1100px]:justify-center items-end h-full min-[900px]:ml-[-16%] lg:ml-[-0%] pt-[12%] 3xs:pt-[4%] xs:pt-[8%] lg:pt-[80%] xl:pt-[20%]">
+          <div ref={mainBannerImage} className="relative z-10 flex justify-center lg:justify-end w-full min-[1100px]:justify-center items-end h-full max-lg:flex-1 max-lg:min-h-[230px] md:max-lg:min-h-[300px] lg:ml-[-0%] max-lg:mt-3 md:max-lg:mt-5 lg:pt-[80%] xl:pt-[20%] fluid:pt-[20%] fluid:justify-center fluid:ml-0 fluid:translate-x-[calc(var(--wx)*-0.35)]">
             <img
               src="/adeel-image.png"
               alt="Dr. Mohammed Adeel Khaleel"
-              className="h-[500px] 3xs:h-[550px] min-[500px]:h-[500px] sm:h-[600px] md:h-[700px] min-[900px]:h-[900px] lg:h-[850px] xl:h-[600px]  min-[1900px]:h-[750px]  object-contain object-bottom mix-blend-screen"
+              className="max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-full max-lg:w-full lg:h-[850px] xl:h-[600px]  min-[1900px]:h-[750px] fluid:h-[calc(46.875rem+var(--ex)*0.5)] object-contain object-bottom mix-blend-screen"
             />
           </div>
 
-          <div ref={rightTextRef} className="absolute max-[1024px]:left-5 bottom-0 md:bottom-10 lg:right-0 xl:right-0 2xl:right-[20px] min-[1900px]:right-[50px] lg:bottom-20 2xl:bottom-20 3xl:bottom-50 z-20 max-w-xs md:max-w-sm lg:max-w-xs 2xl:max-w-md text-white space-y-4 pr-2">
-            <h2 className="text-[22px] md:text-3xl min-[900px]:text-[38px] lg:text-3xl font-Matangi-Bold tracking-wider uppercase ">
+          <div ref={rightTextRef} className="max-lg:relative lg:absolute lg:right-0 xl:right-0 2xl:right-[20px] min-[1900px]:right-[50px] lg:bottom-20 2xl:bottom-20 3xl:bottom-50 fluid:left-[calc(50%+21.375rem-var(--wx)*0.35)] fluid:right-[max(0.5rem,calc(3.125rem-var(--wx)*0.65))] fluid:bottom-auto fluid:top-[calc(100%-30rem)] fluid:translate-y-[calc(var(--ex)*-1)] z-20 max-lg:w-full max-lg:mx-auto max-lg:px-5 max-lg:pt-4 md:max-lg:pt-6 max-lg:text-center max-w-[480px] md:max-w-[620px] lg:max-w-xs 2xl:max-w-md fluid:max-w-none text-white space-y-2 md:space-y-3 lg:space-y-4 lg:pr-2">
+            <h2 className="text-[16px] 2xs:text-[18px] xs:text-[19px] md:text-[26px] min-[900px]:text-[28px] lg:text-3xl fluid:text-3xl max-lg:leading-snug max-lg:tracking-wide fluid:max-w-[27.5rem] font-Matangi-Bold tracking-wider uppercase ">
               Orthopedic Spine Surgeon Serving Dallas & Fort Worth
 
             </h2>
 
-            <p className="text-[16px] hidden lg:block font-Matangi-Regular text-white/90 leading-relaxed tracking-wide">
+            <p className="text-[13px] 2xs:text-[14px] md:text-[17px] lg:text-[16px] fluid:text-[max(1rem,13px)] block font-Matangi-Regular text-white/90 leading-relaxed tracking-wide">
               With over a decade of experience, Dr. Khaleel specializes in minimally invasive spine surgery and complex spinal deformity correction. His approach focuses on understanding each patient's condition and developing personalized treatment plans to support mobility, function and quality of life.
             </p>
+
+            {/* Mobile/tablet only: the header hides its booking button below 1024px */}
+            <a
+              href="/contact"
+              className="lg:hidden inline-block mt-2 md:mt-3 border-2 border-white bg-[#8E6C36]/90 text-white font-Matangi-Bold text-sm md:text-lg px-5 md:px-7 py-2.5 md:py-3 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_16px_rgba(0,0,0,0.15)]"
+            >
+              Book Your Appointment
+            </a>
           </div>
         </div>
       </section>

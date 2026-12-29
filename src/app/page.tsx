@@ -50,6 +50,8 @@ export default function Home() {
 
   return (
     <>
+      {/* Turns on fluid desktop scaling for this page (see globals.css) */}
+      <span data-fluid hidden />
       <Header />
       {/* {!videoPassed && (
         <VideoBanner
