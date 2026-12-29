@@ -7,87 +7,35 @@ import { fpx, MEDIA } from "./fluid";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Testimonial copy from the client's content document. No reviewer names or
+// photos: add real patients' first names/initials here (with their consent)
+// if they become available.
 const testimonials = [
   {
     id: 1,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas accumsan, mi id tristique finibus, risus dui pretium ante, sed finibus tellus elit eu metus. Vestibulum quis magna at turpis suscipit sodales. Praesent quis neque urna.",
-    rating: 5,
-    name: "Harold J. Souza",
-    role: "Spine Patient",
-    avatar: "/review-1.png",
+    title: "Compassionate and Attentive Care",
+    text: "Dr. Khaleel took the time to listen to my concerns, explain my condition and discuss the available treatment options. I felt heard and supported throughout the process.",
   },
   {
     id: 2,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas accumsan, mi id tristique finibus, risus dui pretium ante, sed finibus tellus elit eu metus. Vestibulum quis magna at turpis suscipit sodales. Praesent quis neque urna.",
-    rating: 5,
-    name: "Joel B. Sizemore",
-    role: "Neck Pain Patient",
-    avatar: "/review-1.png",
+    title: "Clear and Thorough Communication",
+    text: "I appreciated how clearly Dr. Khaleel explained my diagnosis. His thoughtful approach helped me better understand my condition and feel confident about the next steps.",
   },
   {
     id: 3,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas accumsan, mi id tristique finibus, risus dui pretium ante, sed finibus tellus elit eu metus. Vestibulum quis magna at turpis suscipit sodales. Praesent quis neque urna.",
-    rating: 5,
-    name: "Linda M. Wachter",
-    role: "Neck Pain Patient",
-    avatar: "/review-1.png",
+    title: "A Personalized Approach to Treatment",
+    text: "What stood out was the attention given to my individual needs. Every treatment option was explained carefully, without making me feel rushed into a decision.",
   },
   {
     id: 4,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas accumsan, mi id tristique finibus, risus dui pretium ante, sed finibus tellus elit eu metus. Vestibulum quis magna at turpis suscipit sodales. Praesent quis neque urna.",
-    rating: 5,
-    name: "David K. Miller",
-    role: "Scoliosis Patient",
-    avatar: "/review-1.png",
+    title: "Confidence Throughout the Surgical Journey",
+    text: "From the initial consultation to postoperative appointments, Dr. Khaleel and his team made sure I understood what to expect at every stage of my care.",
   },
   {
     id: 5,
-    text: "Dr. Khaleel transformed my quality of life completely. The spinal surgery was a success and I was back on my feet much faster than I ever anticipated.",
-    rating: 5,
-    name: "Sarah L. Jenkins",
-    role: "Spine Surgery Patient",
-    avatar: "/review-1.png",
+    title: "Support Beyond Treatment",
+    text: "The attention and guidance throughout my recovery made a meaningful difference in my experience. I appreciated the team's responsiveness, professionalism and commitment to patient care.",
   },
-  {
-    id: 6,
-    text: "The care and attention I received throughout my treatment were exceptional. Highly recommend Dr. Khaleel for any complex spine conditions.",
-    rating: 5,
-    name: "Robert M. Vance",
-    role: "Back Pain Patient",
-    avatar: "/review-1.png",
-  },
-  {
-    id: 7,
-    text: "Outstanding orthopedic specialist! The procedure relieved my chronic neck pain and allowed me to return to active daily living painless.",
-    rating: 5,
-    name: "Emily R. Carter",
-    role: "Orthopedic Patient",
-    avatar: "/review-1.png",
-  },
-  {
-    id: 8,
-    text: "As an athlete, finding the right spine specialist was crucial. Dr. Khaleel got me back to sports safely and effectively.",
-    rating: 5,
-    name: "Michael T. Bennett",
-    role: "Sports Injury Patient",
-    avatar: "/review-1.png",
-  },
-  {
-    id: 9,
-    text: "Compassionate, skilled, and professional. My deformity correction surgery exceeded all my expectations.",
-    rating: 5,
-    name: "Jessica P. Adams",
-    role: "Deformity Patient",
-    avatar: "/review-1.png",
-  },
-  // {
-  //   id: 10,
-  //   text: "Prompt trauma care saved my mobility. I cannot thank Dr. Khaleel and the team enough for their incredible dedication.",
-  //   rating: 5,
-  //   name: "William E. Taylor",
-  //   role: "Spine Trauma Patient",
-  //   avatar: "/review-1.png",
-  // },
 ];
 
 export default function TestimonialsSection() {
@@ -116,9 +64,9 @@ export default function TestimonialsSection() {
     return testimonials.map((_, i) => {
       if (i < 4) return initialPositions[i];
 
-      // Double testimonial size vertical spacing: 800px gap per subsequent card.
+      // Cards after the first four: 800px apart, starting at 1100px (1920 design).
       // In rem (1rem = 16px at 1920) so the layout scales with the screen.
-      const topValue = 1550 + (i - 4) * 800;
+      const topValue = 1100 + (i - 4) * 800;
       return {
         top: `${topValue / 16}rem`,
         ...xVariations[(i - 4) % xVariations.length],
@@ -140,11 +88,19 @@ export default function TestimonialsSection() {
       };
       const mm = gsap.matchMedia();
 
-      // Desktop: scattered cards stream UP across the large vertical distance
-      // (5000px of the 1920 design, scaled to the current screen)
+      // Desktop: scattered cards stream UP until the lowest card has left the
+      // top, measured from the real card positions (so it fits any number of
+      // testimonials).
       mm.add(MEDIA.desktop, () => {
+        const lowestCardBottom = () =>
+          Math.max(
+            0,
+            ...Array.from(track.children).map(
+              (c) => (c as HTMLElement).offsetTop + (c as HTMLElement).offsetHeight
+            )
+          );
         gsap.timeline({ scrollTrigger }).to(track, {
-          y: () => -fpx(5000),
+          y: () => -(lowestCardBottom() + fpx(40)),
           ease: "none",
         });
       });
@@ -165,7 +121,7 @@ export default function TestimonialsSection() {
   );
 
   return (
-    <div ref={outerContainerRef} className="relative w-full h-[500vh] xs:h-[500vh] min-[500px]:h-[450vh] sm:h-[450vh] md:h-[520vh] lg:h-[630vh] xl:h-[910vh] fluid:h-[910vh]">
+    <div ref={outerContainerRef} className="relative w-full h-[350vh] xs:h-[350vh] min-[500px]:h-[350vh] sm:h-[350vh] md:h-[360vh] lg:h-[340vh] xl:h-[340vh] fluid:h-[340vh]">
       <section
         ref={sectionRef}
         className="sticky top-0 w-full h-dvh bg-white py-20 overflow-hidden select-none"
@@ -198,36 +154,15 @@ export default function TestimonialsSection() {
 
               <div>
 
-                <div className="flex gap-1 mb-3 text-[#0F282F]">
-                  {[...Array(item.rating)].map((_, i) => (
-                    <svg
-                      key={i}
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="w-4 h-4"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  ))}
-                </div>
                 <div className="flex items-center gap-3">
-                  <img
-                    src={item.avatar}
-                    className="w-10 h-10 rounded-full object-cover border border-[#DCD3B2]"
-                  />
-                  <div>
-                    <h4 className="text-[#000] font-Matangi-Bold text-[12px] fluid:text-[max(0.75rem,11px)] leading-tight">
-                      {item.name}
-                    </h4>
-                    <p className="text-[#000] font-Matangi-Regular text-[10px] fluid:text-[max(0.625rem,10px)]">
-                      {item.role}
-                    </p>
+                  <div aria-hidden="true" className="w-10 h-10 shrink-0 rounded-full border border-[#DCD3B2] bg-white/60 flex items-center justify-center text-[#8E6C36]">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                      <path d="M9.5 6C6.5 6 4 8.6 4 11.8V18h6v-6H6.7c.2-2 1.4-3.4 2.8-3.4V6zm10 0c-3 0-5.5 2.6-5.5 5.8V18h6v-6h-3.3c.2-2 1.4-3.4 2.8-3.4V6z" />
+                    </svg>
                   </div>
+                  <h4 className="text-[#000] font-Matangi-Bold text-[12px] md:text-base fluid:text-[max(0.75rem,11px)] leading-tight">
+                    {item.title}
+                  </h4>
                 </div>
 
                 </div>

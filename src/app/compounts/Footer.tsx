@@ -59,7 +59,7 @@ export default function Footer() {
                             Stay Connected
                         </h3>
                         <p className="font-Matangi-Regular text-sm sm:text-lg min-[900px]:text-xl lg:text-base xl:text-lg chrome:text-lg leading-relaxed text-white/85 max-w-[91%]">
-                            Join our community for insights on back pain, spinal injuries and spine care. Learn about the conditions we treat and the surgical and non-surgical options available to support your spinal health.
+                            Dr. Mohammed Adeel Khaleel provides comprehensive spine care in Frisco, TX, combining clinical expertise, advanced treatment approaches and personalized attention to help patients make informed decisions about their spinal health and overall well-being.
                         </p>
                     </div>
 

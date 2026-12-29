@@ -12,29 +12,37 @@ const conditionsData = [
         id: 1,
         title: "NECK & BACK PAIN",
         description:
-            "Alleviate chronic or acute neck and back pain with our personalized treatment plans designed to address the root causes.",
+            "Personalized care for acute and chronic neck and back pain, focused on identifying underlying causes, relieving discomfort and improving everyday mobility.",
         image: "/neck-n-back.jpeg",
     },
     {
         id: 2,
         title: "SCOLIOSIS",
         description:
-            "Comprehensive evaluation and advanced corrective treatments for scoliosis in pediatric and adult patients.",
+            "Specialized evaluation and treatment for abnormal spinal curvature, focused on managing symptoms, improving spinal alignment and supporting long-term physical function.",
         image: "/SCOLIOSIS.png",
     },
     {
         id: 3,
         title: "SPORTS INJURY",
         description:
-            "Specialized spine care for athletes to ensure safe, effective, and speedy return to athletic performance.",
+            "Targeted treatment for sports-related spinal injuries, focused on restoring mobility, addressing underlying damage and supporting a safe return to physical activity.",
         image: "/SPORTS.png",
     },
     {
         id: 4,
         title: "SPINE TRAUMA",
         description:
-            "Immediate and long-term surgical solutions for traumatic spinal injuries and complex spine fractures.",
+            "Comprehensive care for traumatic spinal injuries and fractures, focused on restoring spinal stability, protecting neurological function and supporting long-term physical recovery.",
         image: "/SPINE.png",
+    },
+    {
+        id: 5,
+        title: "HERNIATED DISC",
+        description:
+            "Personalized treatment for herniated discs, focused on relieving nerve compression, reducing associated pain, restoring mobility and supporting long-term spinal health.",
+        // Same photo the Herniated Disc page uses
+        image: "/service-1.png",
     },
 ];
 
@@ -116,7 +124,7 @@ export default function OrthopedicCareSection() {
                             onClick={() => setActiveId(isOpen ? null : card.id)}
                             className={`relative cursor-pointer overflow-hidden h-full transition-all duration-500 lg:duration-900 ease-in-out flex flex-col justify-end rounded-lg lg:rounded-none  ${isOpen
                                 ? "h-[35vh] 3xs:h-[42vh] 2xs:h-[50vh] md:h-[70vh] lg:h-full lg:w-[680px] fluid:w-[42.5rem] w-full "
-                                : "h-[7vh] 3xs:h-[12vh] 2xs:h-[18vh] md:h-[30vh] lg:h-full lg:w-[260px] fluid:w-[16.25rem] w-full lg:hover:opacity-95"
+                                : "h-[7vh] 3xs:h-[12vh] 2xs:h-[18vh] md:h-[30vh] lg:h-full lg:w-[240px] fluid:w-[15rem] w-full lg:hover:opacity-95"
                                 }`}
                         >
                             <img

@@ -11,28 +11,28 @@ const approachData = [
     id: 1,
     title: "MINIMALLY INVASIVE SURGERY",
     description:
-      "Smaller incisions and specialized instruments allow for faster recovery, less pain, and minimal scarring for eligible spine conditions.",
+      "Advanced surgical techniques using smaller incisions and specialized instruments to minimize tissue disruption, potentially reduce postoperative discomfort and support recovery.",
     image: "/minimally-invasive.jpeg",
   },
   {
     id: 2,
     title: "COMPLEX DEFORMITY CORRECTION",
     description:
-      "Advanced surgical planning to correct severe curvature and structural deformities of the spine with precision.",
+      "Specialized surgical approaches to address abnormal spinal curvature and complex structural deformities, with the goal of improving alignment, balance and function.",
     image: "/complex-deformity.png",
   },
   {
     id: 3,
     title: "SPINAL FUSION",
     description:
-      "Stabilizing damaged vertebrae to relieve pain and restore function in cases of instability or degeneration.",
+      "A surgical procedure that joins two or more vertebrae to improve spinal stability, limit painful motion and address selected structural conditions.",
     image: "/spinal-fusion.jpeg",
   },
   {
     id: 4,
     title: "REVISION SPINE SURGERY",
     description:
-      "Specialized care for patients requiring correction or improvement of a previous spine surgery.",
+      "Specialized surgical intervention to address persistent symptoms, spinal instability or structural complications following previous spine surgery, based on individual clinical findings.",
     image: "/minimally-invasive-surgery.jpeg",
   },
 ];
@@ -70,7 +70,7 @@ export default function SurgicalApproachPage() {
           Microinvasive Surgery and Advanced Surgical Approaches
         </h2>
         <p className="w-[90%] md:w-[65%] mt-6 text-[#555555] font-Matangi-Regular text-base sm:text-lg leading-relaxed">
-          From percutaneous spine surgery to complex deformity correction, surgical techniques are selected based on the patient's spinal condition, anatomical considerations and individual treatment goals.
+          From percutaneous spine surgery to complex deformity correction, each surgical approach is carefully selected based on the patient's spinal condition, anatomy, symptom severity and individual treatment goals.
         </p>
       </div>
 
