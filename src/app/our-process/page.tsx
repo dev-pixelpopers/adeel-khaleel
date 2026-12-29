@@ -1,5 +1,3 @@
-import Header from "../compounts/Header";
-import Footer from "../compounts/Footer";
 import InnerPageBanner from "../compounts/InnerPageBanner";
 import OurProcessSection from "../compounts/OurProcessSection";
 import ContactCTASection from "../compounts/ContactCTASection";
@@ -7,7 +5,6 @@ import ContactCTASection from "../compounts/ContactCTASection";
 export default function OurProcessPage() {
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow="From Start To Recovery"
         title="Spine Consultation and Treatment Process"
@@ -15,7 +12,6 @@ export default function OurProcessPage() {
       />
       <OurProcessSection />
       <ContactCTASection />
-      <Footer />
     </>
   );
 }

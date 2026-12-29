@@ -32,9 +32,47 @@
   }
 }
 
+/* --fu = the fluid "rem": 16px at 1920 wide, scaled with the screen from
+   1024px up (capped by height). Plain 1rem below 1024px. */
+:root {
+  --fu: 1rem;
+}
+
 @media (width >= 64rem) {
+  :root {
+    --fu: min(calc(min(100vw, 2560px) / 120), calc(100dvh * 16 / 945));
+  }
+
   html:has([data-fluid]) {
-    font-size: min(calc(min(100vw, 2560px) / 120), calc(100dvh * 16 / 945));
+    font-size: var(--fu);
+  }
+
+  /* Header and footer scale the same way on EVERY page: inside them,
+     Tailwind's spacing and text sizes are re-based on --fu, so p-6,
+     text-lg, gap-3 etc. scale with the screen even where the page itself
+     isn't fluid yet. On the homepage --fu equals 1rem, so nothing changes. */
+  .fluid-chrome {
+    --spacing: calc(var(--fu) * 0.25);
+    --text-xs: calc(var(--fu) * 0.75);
+    --text-sm: calc(var(--fu) * 0.875);
+    --text-base: var(--fu);
+    --text-lg: calc(var(--fu) * 1.125);
+    --text-xl: calc(var(--fu) * 1.25);
+    --text-2xl: calc(var(--fu) * 1.5);
+    --text-3xl: calc(var(--fu) * 1.875);
+    --text-4xl: calc(var(--fu) * 2.25);
+    --text-5xl: calc(var(--fu) * 3);
+  }
+}
+
+/* Desktop sizes for the shared header/footer (sitewide). Same idea as
+   `fluid:`, but always on from 1024px; write lengths as calc(var(--fu)*N). */
+@custom-variant chrome {
+  @media (width >= 64rem) {
+    .fluid-chrome &,
+    &.fluid-chrome {
+      @slot;
+    }
   }
 }
 

@@ -7,8 +7,6 @@ import ServicesAndReclaimSection from "./compounts/ServicesAndReclaimSection";
 import FAQSection from "./compounts/FAQSection";
 import OrthopedicCareSection from "./compounts/OrthopedicCareSection";
 import TestimonialsSection from "./compounts/TestimonialsSection";
-import Footer from "./compounts/Footer";
-import Header from "./compounts/Header";
 import VideoBanner from "./compounts/VideoBanner";
 import Services from "./compounts/services";
 import { useEffect, useRef, useState } from "react";
@@ -52,7 +50,6 @@ export default function Home() {
     <>
       {/* Turns on fluid desktop scaling for this page (see globals.css) */}
       <span data-fluid hidden />
-      <Header />
       {/* {!videoPassed && (
         <VideoBanner
           onPassed={() => {
@@ -71,7 +68,6 @@ export default function Home() {
       <OrthopedicCareSection />
       <FAQSection />
       <TestimonialsSection />
-      <Footer />
     </>
   );
 }

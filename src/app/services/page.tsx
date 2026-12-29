@@ -1,5 +1,3 @@
-import Header from "../compounts/Header";
-import Footer from "../compounts/Footer";
 import InnerPageBanner from "../compounts/InnerPageBanner";
 import ServicesConditionsSection from "../compounts/ServicesConditionsSection";
 import ContactCTASection from "../compounts/ContactCTASection";
@@ -7,7 +5,6 @@ import ContactCTASection from "../compounts/ContactCTASection";
 export default function ServicesPage() {
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow="What We Offer"
         title="Spine Specialist in Frisco, TX"
@@ -15,7 +12,6 @@ export default function ServicesPage() {
       />
       <ServicesConditionsSection />
       <ContactCTASection />
-      <Footer />
     </>
   );
 }

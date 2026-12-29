@@ -1,5 +1,3 @@
-import Header from "../compounts/Header";
-import Footer from "../compounts/Footer";
 import InnerPageBanner from "../compounts/InnerPageBanner";
 import AdvancedSpineSurgery from "../compounts/advancedspinesurgery";
 import SurgicalApproachPage from "../compounts/SurgicalApproachSurgerySection";
@@ -11,7 +9,6 @@ import ContactCTASection from "../compounts/ContactCTASection";
 export default function SurgeryPage() {
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow="Surgical Care"
         title="Minimally Invasive Spine Surgeon"
@@ -41,7 +38,6 @@ export default function SurgeryPage() {
       <SurgicalProcessSection />
       <SurgeryTrustSection />
       <ContactCTASection />
-      <Footer />
     </>
   );
 }

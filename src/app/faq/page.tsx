@@ -1,5 +1,3 @@
-import Header from "../compounts/Header";
-import Footer from "../compounts/Footer";
 import InnerPageBanner from "../compounts/InnerPageBanner";
 import FAQSection from "../compounts/FAQSection";
 import ContactCTASection from "../compounts/ContactCTASection";
@@ -40,7 +38,6 @@ const surgeryFaqs = [
 export default function FAQPage() {
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow="Support"
         title="Spine Surgery FAQs"
@@ -52,7 +49,6 @@ export default function FAQPage() {
         items={surgeryFaqs}
       />
       <ContactCTASection />
-      <Footer />
     </>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { PreloaderProvider } from "./compounts/Preloader";
+import Header from "./compounts/Header";
+import Footer from "./compounts/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +31,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <PreloaderProvider>{children}</PreloaderProvider>
+        <PreloaderProvider>
+          {/* Same header and footer on every page */}
+          <Header />
+          {children}
+          <Footer />
+        </PreloaderProvider>
       </body>
     </html>
   );

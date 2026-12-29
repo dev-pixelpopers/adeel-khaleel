@@ -1,5 +1,3 @@
-import Header from "../compounts/Header";
-import Footer from "../compounts/Footer";
 import InnerPageBanner from "../compounts/InnerPageBanner";
 import PreOperationSection from "../compounts/PreOperationSection";
 import ContactCTASection from "../compounts/ContactCTASection";
@@ -7,7 +5,6 @@ import ContactCTASection from "../compounts/ContactCTASection";
 export default function PreOperationPage() {
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow="Getting Ready"
         title="Preoperative Preparation for Spine Surgery"
@@ -15,7 +12,6 @@ export default function PreOperationPage() {
       />
       <PreOperationSection />
       <ContactCTASection />
-      <Footer />
     </>
   );
 }

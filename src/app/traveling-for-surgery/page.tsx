@@ -1,5 +1,3 @@
-import Header from "../compounts/Header";
-import Footer from "../compounts/Footer";
 import InnerPageBanner from "../compounts/InnerPageBanner";
 import TravelingForSurgerySection from "../compounts/TravelingForSurgerySection";
 import ContactCTASection from "../compounts/ContactCTASection";
@@ -7,7 +5,6 @@ import ContactCTASection from "../compounts/ContactCTASection";
 export default function TravelingForSurgeryPage() {
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow="Coming From Out Of Town"
         title="Traveling for Spine Surgery in Frisco, TX"
@@ -15,7 +12,6 @@ export default function TravelingForSurgeryPage() {
       />
       <TravelingForSurgerySection />
       <ContactCTASection />
-      <Footer />
     </>
   );
 }

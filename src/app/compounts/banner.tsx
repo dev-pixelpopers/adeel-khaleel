@@ -4,7 +4,6 @@ import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import AdvancedSpineSection from "./advancedspinesection";
-import Header from "./Header";
 import { usePreloader } from "./Preloader";
 
 gsap.registerPlugin(ScrollTrigger);

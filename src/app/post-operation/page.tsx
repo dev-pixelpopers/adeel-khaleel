@@ -1,5 +1,3 @@
-import Header from "../compounts/Header";
-import Footer from "../compounts/Footer";
 import InnerPageBanner from "../compounts/InnerPageBanner";
 import PostOperationSection from "../compounts/PostOperationSection";
 import ContactCTASection from "../compounts/ContactCTASection";
@@ -7,7 +5,6 @@ import ContactCTASection from "../compounts/ContactCTASection";
 export default function PostOperationPage() {
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow="On The Road To Recovery"
         title="Spine Surgery Recovery"
@@ -15,7 +12,6 @@ export default function PostOperationPage() {
       />
       <PostOperationSection />
       <ContactCTASection />
-      <Footer />
     </>
   );
 }

@@ -1,6 +1,4 @@
 import React from "react";
-import Header from "./Header";
-import Footer from "./Footer";
 import InnerPageBanner from "./InnerPageBanner";
 import MediaTextSection from "./MediaTextSection";
 import InfoCardGrid from "./InfoCardGrid";
@@ -42,7 +40,6 @@ export default function ConditionPage({ content }: { content: ConditionContent }
 
   return (
     <>
-      <Header />
       <InnerPageBanner
         eyebrow={content.eyebrow}
         title={content.title}
@@ -110,7 +107,6 @@ export default function ConditionPage({ content }: { content: ConditionContent }
         description={cta.description}
         buttonLabel="Book Your Appointment"
       />
-      <Footer />
     </>
   );
 }
