@@ -139,7 +139,7 @@ export default function Footer() {
 
             <div className="max-w-[1440px] mx-auto pt-6 text-center">
                 <p className="text-[12px] md:text-xl font-Matangi-Regular text-white/80">
-                    © 2026, Mohammed Khaleel, MD. All Rights Reserved.
+                    © 2026, Mohammed Adeel Khaleel, MD. All Rights Reserved.
                 </p>
             </div>
 

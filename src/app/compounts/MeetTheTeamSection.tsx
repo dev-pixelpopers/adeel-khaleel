@@ -89,7 +89,7 @@ export default function MeetTheTeamSection() {
     <div ref={pageRef} className="w-full bg-white select-none">
       <InnerPageBanner
         eyebrow="Our Team"
-        title="Meet Mohammed Khaleel, MD & His Team"
+        title="Meet Mohammed Adeel Khaleel, MD & His Team"
         description="A dedicated team of healthcare professionals working together to provide specialized spine and orthopedic care, with personalized guidance from your initial consultation through treatment and recovery."
       />
 

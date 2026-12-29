@@ -68,7 +68,7 @@ export default function Header() {
             <div className="h-[50px] 3xs:h-[50px] 2xs:h-[55px] xs:h-[60px] md:h-[80px] items-center justify-start">
               <img
                 src="/logo.png"
-                alt="Mohammed Khaleel MD Logo"
+                alt="Mohammed Adeel Khaleel MD Logo"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -112,7 +112,7 @@ export default function Header() {
           <div className="h-[60px] 2xs:h-[70px] xs:h-[75px] md:h-[100px] min-[900px]:h-[120px] lg:h-[100px] lg:w-[265px] xl:h-[100px] xl:w-[340px] 3xl:h-[110px] 2xl:w-[400px] items-center justify-center xl:p-2 py-2 md:py-3 ">
             <img
               src="/logo.png"
-              alt="Mohammed Khaleel MD Logo"
+              alt="Mohammed Adeel Khaleel, MD Logo"
               className="w-full h-full object-contain"
             />
           </div>

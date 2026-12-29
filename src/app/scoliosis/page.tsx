@@ -73,7 +73,7 @@ const content: ConditionContent = {
 };
 
 export const metadata: Metadata = {
-  title: `${content.title} | Mohammed Khaleel, MD`,
+  title: `${content.title} | Mohammed Adeel Khaleel, MD`,
   description: content.description,
 };
 
