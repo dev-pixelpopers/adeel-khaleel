@@ -89,16 +89,16 @@ export default function ContactCTASection({
   return (
     <section
       ref={sectionRef}
-      className="w-full py-20 md:py-28 px-6 md:px-12 select-none z-0"
+      className="w-full py-20 md:py-28 px-6 md:px-12 select-none z-0 overflow-x-clip"
       style={{
         background: "linear-gradient(180deg, #FAF6EB 0%, #FFFFFF 100%)",
       }}
     >
-      <div className="max-w-[1300px] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-stretch">
+      <div className="max-w-[1300px] mx-auto flex flex-col xl:flex-row gap-12 lg:gap-16 items-stretch">
         {/* CTA + contact info */}
         <div
           ref={infoRef}
-          className="w-full lg:w-2/5 flex flex-col justify-center"
+          className="w-full xl:w-2/5 flex flex-col justify-center"
         >
           <span className="text-[#8E6C36] font-Matangi-Bold uppercase tracking-[0.3em] text-sm">
             Get In Touch
@@ -159,7 +159,7 @@ export default function ContactCTASection({
             fixed header), so the whole map fits in one view on every screen */}
         <div
           ref={mapRef}
-          className="w-full lg:w-3/5 min-h-[360px] lg:min-h-0 lg:self-center lg:h-[clamp(320px,calc(100dvh-200px),620px)] rounded-2xl overflow-hidden border border-[#EBE3C8] shadow-[0_20px_45px_-15px_rgba(142,108,54,0.25)]"
+          className="w-full xl:w-3/5 min-h-[360px] lg:min-h-0 lg:self-center lg:h-[clamp(320px,calc(100dvh-200px),620px)] rounded-2xl overflow-hidden border border-[#EBE3C8] shadow-[0_20px_45px_-15px_rgba(142,108,54,0.25)]"
         >
           <iframe
             title="Mohammed Adeel Khaleel, MD location"

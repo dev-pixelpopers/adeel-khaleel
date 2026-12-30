@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -60,26 +60,27 @@ const socialLinks = [
       </>
     ),
   },
-  {
-    label: "TikTok",
-    href: "http://spinedrkhaleel/",
-    icon: (
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.6}
-        d="M14 3v10.2a3.3 3.3 0 1 1-3-3.28M14 3a5.2 5.2 0 0 0 5 4.6V11a8.4 8.4 0 0 1-5-1.7"
-      />
-    ),
-  },
 ];
 
 const inputClass =
-  "w-full bg-white border border-[#DCD3B2] rounded-lg px-4 py-2.5 text-[#333] font-Matangi-Regular text-base outline-none focus:border-[#8E6C36]";
-const labelClass = "block text-[#333] font-Matangi-Bold text-sm mb-2";
+  "w-full bg-white border border-[#DCD3B2] rounded-lg px-4 py-2.5 lg:py-2 text-[#333] font-Matangi-Regular text-base outline-none focus:border-[#8E6C36]";
+const labelClass = "block text-[#333] font-Matangi-Bold text-sm mb-2 lg:mb-1.5";
+
+const initialForm = {
+  firstName: "",
+  lastName: "",
+  homePhone: "",
+  mobilePhone: "",
+  business: "",
+  email: "",
+  contactMethod: "",
+  reason: "",
+};
 
 export default function ContactSection() {
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState(initialForm);
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
   const sectionRef = useRef<HTMLElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -116,9 +117,35 @@ export default function ContactSection() {
     { scope: sectionRef }
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const update = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setStatus("error");
+      setMessage("Please enter a valid email address.");
+      return;
+    }
+
+    setStatus("loading");
+    setMessage("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+
+      setStatus("success");
+      setMessage("Thanks for reaching out! Our team will get back to you soon.");
+      setForm(initialForm);
+    } catch (err) {
+      setStatus("error");
+      setMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -126,9 +153,9 @@ export default function ContactSection() {
       ref={sectionRef}
       className="w-full bg-white py-20 px-6 md:px-12 select-none"
     >
-      <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16">
+      <div className="max-w-[1200px] mx-auto flex flex-col xl:flex-row gap-12 xl:gap-16">
         {/* Contact info */}
-        <div ref={infoRef} className="w-full lg:w-2/5">
+        <div ref={infoRef} className="w-full xl:w-2/5">
           <h2 className="text-[#545454] font-Adorage uppercase text-[30px] sm:text-[38px] leading-tight">
             Get In Touch
           </h2>
@@ -194,13 +221,13 @@ export default function ContactSection() {
         {/* Appointment form */}
         <div
           ref={formRef}
-          className="w-full lg:w-3/5 rounded-2xl border border-[#EBE3C8] p-6 sm:p-10"
+          className="w-full xl:w-3/5 rounded-2xl border border-[#EBE3C8] p-6 sm:p-10 lg:p-7"
           style={{
             background:
               "linear-gradient(180deg, #f6efd9 0%, rgba(255,255,255,1) 101.88%)",
           }}
         >
-          {submitted ? (
+          {status === "success" ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-10">
               <h3 className="text-[#545454] font-Adorage uppercase text-2xl sm:text-3xl">
                 Thank You
@@ -211,43 +238,43 @@ export default function ContactSection() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-5 lg:space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className={labelClass}>First Name</label>
-                  <input type="text" required className={inputClass} />
+                  <label htmlFor="contact-firstName" className={labelClass}>First Name</label>
+                  <input id="contact-firstName" name="firstName" type="text" required autoComplete="given-name" value={form.firstName} onChange={update} className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Last Name</label>
-                  <input type="text" required className={inputClass} />
+                  <label htmlFor="contact-lastName" className={labelClass}>Last Name</label>
+                  <input id="contact-lastName" name="lastName" type="text" required autoComplete="family-name" value={form.lastName} onChange={update} className={inputClass} />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className={labelClass}>Home Phone Number</label>
-                  <input type="tel" className={inputClass} />
+                  <label htmlFor="contact-homePhone" className={labelClass}>Home Phone Number</label>
+                  <input id="contact-homePhone" name="homePhone" type="tel" autoComplete="tel" value={form.homePhone} onChange={update} className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Mobile Number</label>
-                  <input type="tel" required className={inputClass} />
+                  <label htmlFor="contact-mobilePhone" className={labelClass}>Mobile Number</label>
+                  <input id="contact-mobilePhone" name="mobilePhone" type="tel" required autoComplete="tel" value={form.mobilePhone} onChange={update} className={inputClass} />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className={labelClass}>Business</label>
-                  <input type="text" className={inputClass} />
+                  <label htmlFor="contact-business" className={labelClass}>Business</label>
+                  <input id="contact-business" name="business" type="text" autoComplete="organization" value={form.business} onChange={update} className={inputClass} />
                 </div>
                 <div>
-                  <label className={labelClass}>Email Address</label>
-                  <input type="email" required className={inputClass} />
+                  <label htmlFor="contact-email" className={labelClass}>Email Address</label>
+                  <input id="contact-email" name="email" type="email" required autoComplete="email" value={form.email} onChange={update} className={inputClass} />
                 </div>
               </div>
 
               <div>
-                <label className={labelClass}>Preferred Contact Method</label>
-                <select required defaultValue="" className={inputClass}>
+                <label htmlFor="contact-contactMethod" className={labelClass}>Preferred Contact Method</label>
+                <select id="contact-contactMethod" name="contactMethod" required value={form.contactMethod} onChange={update} className={inputClass}>
                   <option value="" disabled>
                     Select an option
                   </option>
@@ -257,19 +284,32 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label className={labelClass}>Reason for Contact</label>
+                <label htmlFor="contact-reason" className={labelClass}>Reason for Contact</label>
+                {/* Desktop: the message box gives up height on short screens so the
+                    whole form (button included) fits below the fixed header. */}
                 <textarea
+                  id="contact-reason"
+                  name="reason"
                   rows={4}
                   required
-                  className={`${inputClass} resize-none`}
+                  value={form.reason}
+                  onChange={update}
+                  className={`${inputClass} resize-none lg:h-[clamp(64px,calc(100dvh-var(--fu)*8.5-496px),116px)]`}
                 />
               </div>
 
+              {status === "error" && message && (
+                <p role="alert" className="text-red-700 font-Matangi-Regular text-sm">
+                  {message}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="w-full sm:w-auto px-10 py-3 rounded-full bg-[#8E6C36] text-white font-Matangi-Bold text-base tracking-wide shadow-md cursor-pointer transition-transform duration-300 hover:scale-105"
+                disabled={status === "loading"}
+                className="w-full sm:w-auto px-10 py-3 lg:py-2.5 rounded-full bg-[#8E6C36] text-white font-Matangi-Bold text-base tracking-wide shadow-md cursor-pointer transition-transform duration-300 hover:scale-105 disabled:opacity-70 disabled:cursor-wait disabled:hover:scale-100"
               >
-                Book Your Appointment
+                {status === "loading" ? "Sending..." : "Book Your Appointment"}
               </button>
             </form>
           )}

@@ -94,11 +94,11 @@ export default function MeetTheTeamSection() {
       />
 
       {/* Doctor spotlight */}
-      <section className="w-full px-6 md:px-12 py-20">
-        <div className="max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+      <section className="w-full px-6 md:px-12 py-20 overflow-x-clip">
+        <div className="max-w-[1200px] mx-auto flex flex-col xl:flex-row items-center gap-10 xl:gap-16">
           <div
             ref={spotlightImageRef}
-            className="w-full lg:w-2/5 flex justify-center"
+            className="w-full xl:w-2/5 flex justify-center"
           >
             <div
               className="relative w-full max-w-[340px] aspect-[3/4] rounded-[16px] overflow-hidden"
@@ -115,7 +115,7 @@ export default function MeetTheTeamSection() {
             </div>
           </div>
 
-          <div ref={spotlightTextRef} className="w-full lg:w-3/5">
+          <div ref={spotlightTextRef} className="w-full xl:w-3/5">
             <h2 className="text-[#545454] font-Adorage uppercase text-[30px] sm:text-[38px] leading-tight">
               Meet Dr. Adeel Khaleel
             </h2>

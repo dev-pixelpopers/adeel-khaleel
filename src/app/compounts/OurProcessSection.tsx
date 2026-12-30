@@ -99,10 +99,10 @@ function ProcessStepRow({ step, index }: { step: Step; index: number }) {
   return (
     <div
       ref={rowRef}
-      className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-10 mb-14 last:mb-0"
+      className="grid grid-cols-[auto_1fr] md:grid-cols-[1fr_auto_1fr] items-start md:items-center gap-x-5 gap-y-4 md:gap-10 mb-12 md:mb-14 last:mb-0"
     >
       {/* Left column */}
-      <div className={`order-2 md:order-1 ${isLeft ? "md:text-right" : ""}`}>
+      <div className={`order-2 md:order-1 ${isLeft ? "md:text-right" : "max-md:hidden"}`}>
         {isLeft && (
           <div ref={textRef}>
             <h3 className="text-[#545454] font-Adorage uppercase text-[22px] sm:text-[26px] leading-tight">
@@ -116,7 +116,7 @@ function ProcessStepRow({ step, index }: { step: Step; index: number }) {
       </div>
 
       {/* Center step marker */}
-      <div className="order-1 md:order-2 flex justify-center">
+      <div className="order-1 md:order-2 flex justify-center max-md:pt-1">
         <div
           ref={circleRef}
           className="relative z-10 shrink-0 w-14 h-14 rounded-full bg-[#8E6C36] flex items-center justify-center shadow-md"
@@ -126,7 +126,7 @@ function ProcessStepRow({ step, index }: { step: Step; index: number }) {
       </div>
 
       {/* Right column */}
-      <div className="order-3 md:order-3">
+      <div className={`order-3 md:order-3 ${isLeft ? "max-md:hidden" : ""}`}>
         {!isLeft && (
           <div ref={textRef}>
             <h3 className="text-[#545454] font-Adorage uppercase text-[22px] sm:text-[26px] leading-tight">
@@ -169,14 +169,14 @@ export default function OurProcessSection() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-20 px-6 md:px-12 select-none"
+      className="w-full bg-white py-20 px-6 md:px-12 select-none overflow-x-clip"
     >
       <div className="max-w-[1000px] mx-auto">
         <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] leading-tight text-center text-balance mb-14">
           Your Care Journey, Step by Step
         </h2>
         <div ref={listRef} className="relative">
-          <div className="process-line absolute left-1/2 -translate-x-1/2 top-2 bottom-2 w-[2px] bg-[#EBE3C8]" />
+          <div className="process-line absolute left-7 md:left-1/2 -translate-x-1/2 top-2 bottom-2 w-[2px] bg-[#EBE3C8]" />
 
           {processSteps.map((step, index) => (
             <ProcessStepRow key={step.id} step={step} index={index} />

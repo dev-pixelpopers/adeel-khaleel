@@ -60,7 +60,7 @@ export default function InnerPageBanner({
       </span>
       <h1
         ref={headingRef}
-        className="relative text-white font-Adorage uppercase text-[42px] sm:text-[60px] md:text-[86px] leading-[1] tracking-tight drop-shadow-[0_4px_0px_#00000066]"
+        className="relative max-w-full text-white font-Adorage uppercase text-[clamp(32px,calc(14px+5.5vw),86px)] leading-[1] tracking-tight text-balance break-words drop-shadow-[0_4px_0px_#00000066]"
       >
         {title}
       </h1>

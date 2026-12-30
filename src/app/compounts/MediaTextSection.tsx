@@ -60,10 +60,10 @@ export default function MediaTextSection({
     >
       <div
         className={`max-w-[1200px] mx-auto flex flex-col ${
-          reversed ? "lg:flex-row-reverse" : "lg:flex-row"
-        } items-center gap-10 lg:gap-16`}
+          reversed ? "xl:flex-row-reverse" : "xl:flex-row"
+        } items-center gap-10 xl:gap-16`}
       >
-        <div ref={imageRef} className="w-full lg:w-1/2">
+        <div ref={imageRef} className="w-full max-w-[720px] xl:max-w-none xl:w-1/2">
           <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#EBE3C8]">
             <img
               src={image}
@@ -73,7 +73,7 @@ export default function MediaTextSection({
           </div>
         </div>
 
-        <div ref={textRef} className="w-full lg:w-1/2">
+        <div ref={textRef} className="w-full xl:w-1/2">
           <h2 className="text-[#545454] font-Adorage uppercase text-[30px] sm:text-[38px] md:text-[44px] leading-[1.1] tracking-tight">
             {title}
           </h2>

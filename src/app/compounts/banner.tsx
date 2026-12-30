@@ -246,12 +246,12 @@ export default function Banner() {
         </div>
 
         <div className="relative w-full lg:min-h-[720px] fluid:min-h-[45rem] flex max-lg:flex-col max-lg:flex-1 items-center justify-center max-lg:justify-start">
-          <div className="lg:absolute top-0 lg:inset-0 flex flex-col max-lg:items-center justify-start lg:justify-center z-0 lg:pt-2 lg:pl-0 xl:pt-[120px] max-[1300px]:px-5 max-[1024px]:w-full fluid:pt-[7.5rem] fluid:px-0 fluid:w-auto fluid:translate-y-[calc(var(--ex)*-0.75)]">
+          <div className="lg:absolute top-0 lg:inset-0 flex flex-col max-lg:items-center justify-start lg:justify-center z-0 lg:pt-2 lg:pl-0 xl:pt-[120px] max-[1300px]:px-5 max-[1024px]:w-full fluid:pt-[7.5rem] fluid:px-0 fluid:w-auto fluid:translate-y-[calc(var(--ex)*-0.75)] fluid:max-[1281px]:translate-y-[calc(var(--ex)*-0.5-1.425rem)]">
             <h1 ref={headingRef} className="text-white text-center text-[56px] 3xs:text-[60px] 2xs:text-[72px] xs:text-[78px] min-[500px]:text-[96px] sm:text-[110px] md:text-[140px] min-[900px]:text-[160px] max-lg:leading-[1] lg:text-[174px] xl:text-[200px] 2xl:text-[250px] 3xl:text-[300px] fluid:text-[18.75rem] font-Adorage font-normal lg:leading-[180px] fluid:leading-[11.25rem] lg:text-center drop-shadow-[0_4px_0px_#00000066]">
               Mohammed
             </h1>
 
-            <div ref={leftTextRef} className="flex flex-col max-lg:flex-row max-lg:justify-center max-lg:gap-[0.35em] max-lg:tracking-[0.18em] text-white text-[19px] 2xs:text-[21px] xs:text-[23px] min-[500px]:text-[28px] sm:text-[32px] md:text-[40px] min-[900px]:text-[46px] lg:text-[70px] xl:text-[100px] 2xl:text-[120px] 3xl:text-[140px] fluid:text-[8.75rem] font-Matangi-Light leading-[0.95] mt-1 md:mt-3 lg:mt-4 xl:pl-1 fluid:pl-1 drop-shadow-[0_4px_0px_#00000066]">
+            <div ref={leftTextRef} className="flex flex-col max-lg:flex-row max-lg:justify-center max-lg:gap-[0.35em] max-lg:tracking-[0.18em] text-white text-[19px] 2xs:text-[21px] xs:text-[23px] min-[500px]:text-[28px] sm:text-[32px] md:text-[40px] min-[900px]:text-[46px] lg:text-[70px] xl:text-[100px] 2xl:text-[120px] 3xl:text-[140px] fluid:text-[8.75rem] font-Matangi-Light leading-[0.95] mt-1 md:mt-3 lg:mt-4 fluid:max-[1281px]:mt-[calc(1rem+var(--ex)*0.5)] fluid:max-[1281px]:text-[7.25rem] xl:pl-1 fluid:pl-1 drop-shadow-[0_4px_0px_#00000066]">
               <span>ADEEL</span>
               <span>KHALEEL</span>
             </div>
@@ -265,7 +265,7 @@ export default function Banner() {
             />
           </div>
 
-          <div ref={rightTextRef} className="max-lg:relative lg:absolute lg:right-0 xl:right-0 2xl:right-[20px] min-[1900px]:right-[50px] lg:bottom-20 2xl:bottom-20 3xl:bottom-50 fluid:left-[calc(50%+21.375rem-var(--wx)*0.35)] fluid:right-[max(0.5rem,calc(3.125rem-var(--wx)*0.65))] fluid:bottom-auto fluid:top-[calc(100%-30rem)] fluid:translate-y-[calc(var(--ex)*-1)] z-20 max-lg:w-full max-lg:mx-auto max-lg:px-5 max-lg:pt-4 md:max-lg:pt-6 max-lg:text-center max-w-[480px] md:max-w-[620px] lg:max-w-xs 2xl:max-w-md fluid:max-w-none text-white space-y-2 md:space-y-3 lg:space-y-4 lg:pr-2">
+          <div ref={rightTextRef} className="max-lg:relative lg:absolute lg:right-0 xl:right-0 2xl:right-[20px] min-[1900px]:right-[50px] lg:bottom-20 2xl:bottom-20 3xl:bottom-50 fluid:left-[calc(50%+21.375rem-var(--wx)*0.35)] fluid:right-[max(0.5rem,calc(3.125rem-var(--wx)*0.65))] fluid:bottom-auto fluid:top-[calc(100%-30rem)] fluid:translate-y-[calc(var(--ex)*-1)] fluid:max-[1281px]:mt-[calc(var(--ex)*0.5-2.375rem)] z-20 max-lg:w-full max-lg:mx-auto max-lg:px-5 max-lg:pt-4 md:max-lg:pt-6 max-lg:text-center max-w-[480px] md:max-w-[620px] lg:max-w-xs 2xl:max-w-md fluid:max-w-none text-white space-y-2 md:space-y-3 lg:space-y-4 lg:pr-2">
             <h2 className="text-[16px] 2xs:text-[18px] xs:text-[19px] md:text-[26px] min-[900px]:text-[28px] lg:text-3xl fluid:text-3xl max-lg:leading-snug max-lg:tracking-wide fluid:max-w-[27.5rem] font-Matangi-Bold tracking-wider uppercase ">
               Orthopedic Spine Surgeon Serving Dallas & Fort Worth
 

@@ -108,7 +108,7 @@ export default function OrthopedicCareSection() {
                     </h3>
                 </div>
 
-                <p ref={textRef} className="md:max-w-[600px] min-[900px]:max-w-[770px] lg:max-w-[800px] xl:max-w-[1000px] fluid:max-w-[62.5rem] mt-8 md:mt-7 text-sm 2xs:text-base xs:text-lg sm:text-[20px] md:text-[25px] fluid:text-[1.5625rem] text-[#555555] font-Matangi-Bold font-normal leading-relaxed md:leading-[45px] fluid:leading-[2.8125rem]">
+                <p ref={textRef} className="md:max-w-[600px] min-[900px]:max-w-[770px] lg:max-w-[800px] xl:max-w-[1000px] fluid:max-w-[62.5rem] my-8 md:mt-7 text-sm 2xs:text-base xs:text-lg sm:text-[20px] md:text-[25px] fluid:text-[1.5625rem] text-[#555555] font-Matangi-Bold font-normal leading-relaxed md:leading-[45px] fluid:leading-[2.8125rem]">
                     From persistent neck and back pain to herniated discs, spinal injuries and complex deformities, Dr. Khaleel provides specialized care for a range of spinal conditions. His approach emphasizes accurate diagnosis, appropriate treatment selection and long-term spinal health. Explore the conditions we treat below.
                 </p>
             </div>

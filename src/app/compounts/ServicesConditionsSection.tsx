@@ -89,7 +89,7 @@ export default function ServicesConditionsSection() {
         </p>
       </div>
 
-      <div className="mt-16 max-w-[1300px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      <div className="mt-16 max-w-[1300px] mx-auto grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-6 md:gap-8">
         {conditions.map((item, index) => (
           <div
             key={item.title}

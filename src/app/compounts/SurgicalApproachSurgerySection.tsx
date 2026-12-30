@@ -90,11 +90,13 @@ export default function SurgicalApproachPage() {
                 alt={card.title}
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
+              {/* Below 1024px the description covers most of the card, so the overlay is
+                  much darker there to keep the white text readable over bright photos. */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent max-lg:from-black/90 max-lg:via-black/70 max-lg:to-black/35 pointer-events-none" />
 
               <div className="relative z-10 text-left transition-all duration-900 ease-in-out p-6">
                 <h4
-                  className={`font-Adorage uppercase text-white transition-all duration-900 ease-in origin-left leading-[1.05] ${isOpen ? "text-2xl md:text-[32px]" : "text-xl md:text-[26px]"
+                  className={`font-Adorage uppercase text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] transition-all duration-900 ease-in origin-left leading-[1.05] ${isOpen ? "text-2xl md:text-[32px]" : "text-xl md:text-[26px]"
                     }`}
                 >
                   {card.title}
@@ -105,7 +107,7 @@ export default function SurgicalApproachPage() {
                     : "max-h-0 duration-300 opacity-0"
                     }`}
                 >
-                  <p className="text-white/90 font-Matangi-Regular text-sm md:text-base leading-relaxed max-w-md">
+                  <p className="text-white font-Matangi-Regular text-sm md:text-base leading-relaxed max-w-md drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
                     {card.description}
                   </p>
                 </div>

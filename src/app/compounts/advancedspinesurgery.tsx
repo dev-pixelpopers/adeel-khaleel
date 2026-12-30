@@ -71,7 +71,10 @@ export default function AdvancedSpineSurgery({ standalone = false }: { standalon
                         <h2 className="text-[55px] 3xs:text-[60px] xs:text-[70px] min-[500px]:text-[80px] sm:text-[90px] md:text-[120px] min-[900px]:text-[130px] lg:text-[140px] xl:text-[200px] 2xl:text-[210px] 3xl:text-[250px] font-normal leading-[1] lg:text-6xl">
                             ADVANCED
                         </h2>
-                        <h3 className="text-[30px] 3xs:text-[35px] xs:text-[40px] min-[500px]:text-[50px] sm:text-[56px] md:text-[66px] min-[900px]:text-[74px] lg:text-[80px] xl:text-[90px] 3xl:text-[120px] font-normal leading-none">
+                        {/* One line on every screen: the line is ~14x as wide as its font size, so the
+                            size is the available width / 14.6 (minus the side padding at each
+                            breakpoint), capped at the 120px design size. */}
+                        <h3 className="whitespace-nowrap text-[min(120px,calc((100vw-2rem)/14.6))] sm:text-[min(120px,calc((100vw-4rem)/14.6))] md:text-[min(120px,calc((100vw-5rem)/14.6))] lg:text-[min(120px,calc((100vw-10rem)/14.6))] font-normal leading-none">
                             Techniques in Spine Surgery
                         </h3>
                     </div>

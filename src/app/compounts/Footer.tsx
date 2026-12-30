@@ -4,7 +4,11 @@ import React, { useState } from "react";
 export default function Footer() {
 
     return (
-        <footer className="fluid-chrome w-full bg-[url('/footer-bg.png')] bg-cover bg-center bg-no-repeat text-white pt-16 pb-6 px-6 sm:px-12 lg:px-20 relative select-none">
+        <footer className="fluid-chrome w-full bg-[url('/footer-bg.png')] bg-cover bg-center bg-no-repeat text-white pt-16 pb-6 px-6 sm:px-12 lg:px-20 relative isolate select-none [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]">
+            {/* Soft dark overlay: the background image still shows, but the
+                light areas no longer wash out the white text. Sits behind the
+                content (-z-10 inside the isolated footer). */}
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-black/35 to-black/50 pointer-events-none" />
 
             <div className="max-w-[1680px] chrome:max-w-[calc(var(--fu)*105)] mx-auto grid grid-rows-1 lg:grid-cols-12 gap-10 lg:gap-0 border-b border-white/10 3xs:pb-12 lg:pb-0 xl:pb-12 chrome:pb-12">
 
@@ -44,8 +48,23 @@ export default function Footer() {
                             Contact
                         </h3>
                         <div className="space-y-7 font-Matangi-Bold text-sm sm:text-xl min-[900px]:text-2xl lg:text-lg xl:text-xl chrome:text-xl text-white/90">
-                            <p>Phone : (469) 935 7775</p>
-                            <p>Address : 9559 Dallas Pkwy, Frisco, TX 75033</p>
+                            <p>
+                                Phone :{" "}
+                                <a href="tel:+14699357775" className="hover:text-white transition-colors">
+                                    (469) 935 7775
+                                </a>
+                            </p>
+                            <p>
+                                Address :{" "}
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=9559+Dallas+Pkwy+Frisco+TX+75033"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    9559 Dallas Pkwy, Frisco, TX 75033
+                                </a>
+                            </p>
                         </div>
                     </div>
 
@@ -87,7 +106,7 @@ export default function Footer() {
                                 </svg>
                             </button>
                         </form>
-                        <p className="text-sm md:text-lg min-[900px]:text-xl lg:text-sm text-center lg:text-end juntify-end text-white mt-8 font-Matangi-Regular">
+                        <p className="text-sm md:text-lg lg:text-lg text-center lg:text-end juntify-end text-white mt-8 font-Matangi-Regular">
                             By subscribing you agree to the Privacy Policy
                         </p>
                     </div>
@@ -145,4 +164,4 @@ export default function Footer() {
 
         </footer>
     );
-}
+}

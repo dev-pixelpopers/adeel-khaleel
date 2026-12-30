@@ -61,14 +61,14 @@ export default function FAQSection({
 
   return (
     <section
-      className={`relative w-full min-h-[700px] fluid:min-h-[43.75rem] bg-cover bg-center bg-no-repeat py-18 px-10 md:px-16 lg:px-35 select-none flex flex-col items-center justify-center ${isLight ? "bg-white" : ""
+      className={`relative w-full min-h-[700px] fluid:min-h-[43.75rem] bg-cover bg-center bg-no-repeat py-18 px-[clamp(20px,7vw,140px)] fluid:px-35 select-none flex flex-col items-center justify-center ${isLight ? "bg-white" : ""
         }`}
       style={isLight ? undefined : { backgroundImage: "url('/reclaimlife-bg.png')" }}
     >
       <div className="w-full mx-auto flex flex-col items-center">
 
         <h2
-          className={`font-Adorage uppercase text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[45px] md:text-[60px] lg:text-[70px] xl:text-[82px] fluid:text-[5.125rem] font-normal tracking-wide text-center text-balance leading-tight mb-6 md:mb-12 ${isLight
+          className={`font-Adorage uppercase text-[clamp(24px,5vw,82px)] fluid:text-[5.125rem] font-normal tracking-wide text-center text-balance leading-tight mb-6 md:mb-12 ${isLight
               ? "text-[#545454]"
               : "text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.2)]"
             }`}
@@ -91,14 +91,14 @@ export default function FAQSection({
                   className="w-full flex items-center justify-between py-3 md:py-6 text-left focus:outline-none group cursor-pointer"
                 >
                   <span
-                    className={`font-Matangi-Medium text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-[30px] lg:text-[36px] fluid:text-[2.25rem] font-normal tracking-wide pr-4 ${isLight ? "text-[#333]" : "text-white"
+                    className={`font-Matangi-Medium text-[clamp(14px,calc(8px+1.3vw),27px)] min-[1441px]:text-[clamp(27px,calc(2.083vw-3px),36px)] fluid:text-[2.25rem] font-normal tracking-wide pr-4 ${isLight ? "text-[#333]" : "text-white"
                       }`}
                   >
                     {faq.question}
                   </span>
 
                   <svg
-                    className={`w-3 h-3 xs:w-5 xs:h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 transition-transform duration-300 ease-in-out shrink-0 ${isLight ? "text-[#8E6C36]" : "text-white"} ${isOpen ? "rotate-180" : "rotate-0"
+                    className={`w-[clamp(14px,2.2vw,40px)] h-[clamp(14px,2.2vw,40px)] fluid:w-10 fluid:h-10 transition-transform duration-300 ease-in-out shrink-0 ${isLight ? "text-[#8E6C36]" : "text-white"} ${isOpen ? "rotate-180" : "rotate-0"
                       }`}
                     width="12" height="12" viewBox="0 0 36 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M1.39258 1.43604L17.8926 17.436L34.3926 1.43604" stroke="currentColor" strokeWidth="4" />
@@ -114,7 +114,7 @@ export default function FAQSection({
                 >
                   <div className="overflow-hidden">
                     <p
-                      className={`font-Matangi-Regular text-sm 2xs:text-base md:text-xl lg:text-[28px] fluid:text-[1.75rem] font-light leading-relaxed pr-4 xs:pr-8 ${isLight ? "text-[#555555]" : "text-white/90"
+                      className={`font-Matangi-Regular text-[clamp(14px,calc(9px+1vw),28px)] fluid:text-[1.75rem] font-light leading-relaxed pr-4 xs:pr-8 ${isLight ? "text-[#555555]" : "text-white/90"
                         }`}
                     >
                       {faq.answer}

@@ -146,10 +146,10 @@ function ProcedureRow({ item, index }: { item: Procedure; index: number }) {
   return (
     <div
       ref={rowRef}
-      className={`flex flex-col ${reversed ? "lg:flex-row-reverse" : "lg:flex-row"
-        } items-center gap-8 lg:gap-14 mb-14 last:mb-0`}
+      className={`flex flex-col ${reversed ? "xl:flex-row-reverse" : "xl:flex-row"
+        } items-center gap-8 xl:gap-14 mb-14 last:mb-0`}
     >
-      <div ref={imageRef} className="w-full lg:w-2/5 flex justify-center">
+      <div ref={imageRef} className="w-full xl:w-2/5 flex justify-center">
         <div
           className="relative w-full max-w-[380px] aspect-[4/3] rounded-2xl overflow-hidden"
           style={{
@@ -165,7 +165,7 @@ function ProcedureRow({ item, index }: { item: Procedure; index: number }) {
         </div>
       </div>
 
-      <div ref={textRef} className="w-full lg:w-3/5">
+      <div ref={textRef} className="w-full xl:w-3/5">
         <h3 className="text-[#545454] font-Adorage uppercase text-[24px] sm:text-[28px] leading-snug">
           {item.title}
         </h3>
@@ -179,7 +179,7 @@ function ProcedureRow({ item, index }: { item: Procedure; index: number }) {
 
 function GroupHeading({ title, intro }: { title: string; intro?: string }) {
   return (
-    <div className="mb-12 text-center">
+    <div className="mb-4 text-center">
       <h2 className="text-[#8E6C36] font-Adorage uppercase text-[32px] sm:text-[44px] md:text-[50px] leading-tight text-center text-balance">
         {title}
       </h2>
@@ -213,7 +213,7 @@ function ProcedureGroup({
 
 export default function ProceduresSection() {
   return (
-    <section className="w-full bg-white py-20 px-6 md:px-12 select-none">
+    <section className="w-full bg-white py-20 px-6 md:px-12 select-none overflow-x-clip">
       <div className="max-w-[1100px] mx-auto">
         <ProcedureGroup
           title="Specialized Surgical Procedures"
