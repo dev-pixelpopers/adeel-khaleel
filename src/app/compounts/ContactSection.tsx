@@ -151,7 +151,7 @@ export default function ContactSection() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-20 px-6 md:px-12 select-none"
+      className="w-full bg-white py-20 px-6 md:px-12 select-none overflow-x-clip"
     >
       <div className="max-w-[1200px] mx-auto flex flex-col xl:flex-row gap-12 xl:gap-16">
         {/* Contact info */}

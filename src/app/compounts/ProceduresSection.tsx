@@ -165,11 +165,11 @@ function ProcedureRow({ item, index }: { item: Procedure; index: number }) {
         </div>
       </div>
 
-      <div ref={textRef} className="w-full xl:w-3/5">
+      <div ref={textRef} className="w-full xl:w-3/5 max-xl:text-center">
         <h3 className="text-[#545454] font-Adorage uppercase text-[24px] sm:text-[28px] leading-snug">
           {item.title}
         </h3>
-        <p className="mt-4 text-[#555555] font-Matangi-Regular text-base leading-relaxed max-w-xl">
+        <p className="mt-4 text-[#555555] font-Matangi-Regular text-base leading-relaxed max-w-xl max-xl:mx-auto">
           {item.description}
         </p>
       </div>

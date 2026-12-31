@@ -225,7 +225,11 @@ export default function Banner() {
 
   return (
     /* Outer container defines the 200vh scroll track */
-    <div ref={bannerRef} className="relative w-full min-h-[200vh]">
+    <div ref={bannerRef} className="relative w-full">
+      {/* Scroll track: the pinned AdvancedSpineSection (one screen) + the hero
+          (pulled up over it) + one screen of spacer. Sizing it from the hero's
+          real height keeps the section behind it still until the hero has fully
+          left, even where the hero is taller than the screen (short phones). */}
 
       {/* SECTION 2 (REVEALED): Locked to top of viewport behind Section 1 */}
       <AdvancedSpineSection />
@@ -286,6 +290,8 @@ export default function Banner() {
         </div>
       </section>
 
+      {/* Scroll room for the pinned section; same unit as its h-screen */}
+      <div aria-hidden="true" className="h-screen" />
     </div>
   );
 }

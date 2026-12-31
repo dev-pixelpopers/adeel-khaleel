@@ -326,7 +326,7 @@ export default function Services() {
       <div className="sticky top-25 max-sm:top-[76px] 2xs:max-sm:top-[86px] xs:max-sm:top-[91px] md:top-0 lg:top-10 xl:top-0 fluid:top-0 z-10 w-full min-h-dvh overflow-hidden">
         <section
           ref={sectionRef}
-          className="relative w-full h-full bg-white sm:pt-30 md:pt-35 lg:pt-10 flex items-end flex-col"
+          className="relative w-full h-full bg-white sm:pt-30 md:pt-35 lg:pt-10 fluid:pt-[calc(2.5rem+max(0px,100dvh-59.0625rem)*0.65)] flex items-end flex-col"
         >
           <div
             className="relative w-full mx-auto flex flex-row gap-6 pl-5 pr-5 pt-5 md:gap-10 md:pl-10 md:pr-10 lg:gap-16 lg:pl-16 lg:pr-10 xl:gap-24 2xl:pl-[140px] xl:pr-0 fluid:gap-24 fluid:pl-[8.75rem] fluid:pr-0">
@@ -336,14 +336,14 @@ export default function Services() {
             }}>
             </div>
             <div className="relative w-full flex flex-col lg:flex-row items-center justify-between mb-[150px] max-sm:mb-0 fluid:mb-[9.375rem]">
-              <div className="w-full lg:w-1/2 flex flex-col justify-center pr-0 lg:pr-8 z-10">
+              <div className="w-full lg:w-1/2 flex flex-col justify-center max-lg:items-center max-lg:text-center pr-0 lg:pr-8 z-10">
                 {/* Numbers horizontal track */}
                 <div className="overflow-hidden w-[140px] sm:w-[160px] md:w-[180px] min-[900px]:w-[250px] lg:w-[200px] xl:w-[250px] 3xl:w-[210px] fluid:w-[13.125rem] mt-[4%]">
                   <div ref={numbersWrapperRef} className="flex flex-row w-full h-full">
                     {servicesData.map((item, index) => (
                       <div key={index} className="w-full h-full shrink-0">
                         <span
-                          className="text-[75px] 2xs:text-[90px] xs:text-[100px] sm:text-[120px] md:text-[140px] min-[900px]:text-[170px] lg:text-[120px] xl:text-[200px] fluid:text-[12.5rem] font-Adorage text-[#54545420] leading-none shrink-0 w-full lg:pr-[100px] fluid:pr-[6.25rem] pr-5"
+                          className="text-[75px] 2xs:text-[90px] xs:text-[100px] sm:text-[120px] md:text-[140px] min-[900px]:text-[170px] lg:text-[120px] xl:text-[200px] fluid:text-[12.5rem] font-Adorage text-[#54545420] leading-none shrink-0 w-full block max-lg:text-center lg:pr-[100px] fluid:pr-[6.25rem] pr-5 max-lg:pr-0"
                         >
                           {item.id}
                         </span>
@@ -356,7 +356,7 @@ export default function Services() {
                 <div className="overflow-hidden grid w-full">
                   <div ref={titlesWrapperRef} className="grid w-full">
                     {servicesData.map((item, index) => (
-                      <div key={index} className="col-start-1 row-start-1 flex items-end" style={{ transform: `translateY(${index * 100}%)` }}>
+                      <div key={index} className="col-start-1 row-start-1 flex items-end max-lg:justify-center" style={{ transform: `translateY(${index * 100}%)` }}>
                         <h3 className="text-2xl 2xs:text-[28px] xs:text-[32px] sm:text-[38px] md:text-[44px] min-[900px]:text-[50px] lg:text-[40px] xl:text-[clamp(40px,7.2vh,60px)] fluid:text-[3.75rem] font-Adorage uppercase text-[#545454] leading-tight text-balance">
                           {item.title}
                         </h3>
@@ -369,7 +369,7 @@ export default function Services() {
                 <div className="overflow-hidden grid w-full mt-3 md:mt-4 xl:mt-6 fluid:mt-6">
                   <div ref={descriptionsWrapperRef} className="grid w-full">
                     {servicesData.map((item, index) => (
-                      <div key={index} className="col-start-1 row-start-1 flex items-start" style={{ transform: `translateY(${index * 100}%)` }}>
+                      <div key={index} className="col-start-1 row-start-1 flex items-start max-lg:justify-center" style={{ transform: `translateY(${index * 100}%)` }}>
                         <p className="text-sm 2xs:text-base xs:text-lg sm:text-xl md:text-2xl min-[900px]:text-3xl lg:text-[24px] xl:text-[clamp(18px,min(1.9vw,3.7vh),35px)] fluid:text-[2.1875rem] text-[#545454] font-Matangi-Regular leading-relaxed pt-2" >
                           <ServiceDescription {...item} />
                         </p>

@@ -68,17 +68,17 @@ export default function AdvancedSpineSurgery({ standalone = false }: { standalon
                             opacity: 0
                         }}
                     >
-                        <h2 className="text-[55px] 3xs:text-[60px] xs:text-[70px] min-[500px]:text-[80px] sm:text-[90px] md:text-[120px] min-[900px]:text-[130px] lg:text-[140px] xl:text-[200px] 2xl:text-[210px] 3xl:text-[250px] font-normal leading-[1] lg:text-6xl">
+                        <h2 className="text-[55px] 3xs:text-[60px] xs:text-[70px] min-[500px]:text-[80px] sm:text-[90px] md:text-[120px] min-[900px]:text-[130px] lg:text-[10.4vw] min-[1440px]:text-[min(250px,calc(20.8vw-150px))] font-normal leading-[1]">
                             ADVANCED
                         </h2>
                         {/* One line on every screen: the line is ~14x as wide as its font size, so the
                             size is the available width / 14.6 (minus the side padding at each
                             breakpoint), capped at the 120px design size. */}
-                        <h3 className="whitespace-nowrap text-[min(120px,calc((100vw-2rem)/14.6))] sm:text-[min(120px,calc((100vw-4rem)/14.6))] md:text-[min(120px,calc((100vw-5rem)/14.6))] lg:text-[min(120px,calc((100vw-10rem)/14.6))] font-normal leading-none">
+                        <h3 className="whitespace-nowrap text-[min(120px,calc((100vw-2rem)/14.6))] sm:text-[min(120px,calc((100vw-4rem)/14.6))] md:text-[min(120px,calc((100vw-5rem)/14.6))] lg:text-[5vw] min-[1440px]:text-[min(120px,calc(10vw-72px))] font-normal leading-none">
                             Techniques in Spine Surgery
                         </h3>
                     </div>
-                    <p ref={textRef} className=" max-w-[280px] 3xs:max-w-[350px] xs:max-w-[350px] min-[500px]:max-w-[480px] sm:max-w-[600px] md:max-w-[700px] min-[900px]:max-w-[800px] lg:max-w-[850px] xl:max-w-[89%] mt-8 md:mt-10 text-base 2xs:text-lg xs:text-xl sm:text-[24px] xl:text-[26px] 3xl:text-[32px] text-[#555555] font-Matangi-Bold font-normal leading-relaxed advanced-spine-paragraph"
+                    <p ref={textRef} className=" max-w-[280px] 3xs:max-w-[350px] xs:max-w-[350px] min-[500px]:max-w-[480px] sm:max-w-[600px] md:max-w-[700px] min-[900px]:max-w-[800px] lg:max-w-[850px] xl:max-w-[89%] mt-8 md:mt-10 text-base 2xs:text-lg xs:text-xl sm:text-[24px] lg:text-[20px] min-[1440px]:text-[clamp(22px,calc(2vw-7px),32px)] text-[#555555] font-Matangi-Bold font-normal leading-relaxed advanced-spine-paragraph"
                         style={{
                             opacity: 0
                         }}

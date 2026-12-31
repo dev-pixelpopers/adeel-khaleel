@@ -73,7 +73,7 @@ export default function MediaTextSection({
           </div>
         </div>
 
-        <div ref={textRef} className="w-full xl:w-1/2">
+        <div ref={textRef} className="w-full xl:w-1/2 max-xl:text-center">
           <h2 className="text-[#545454] font-Adorage uppercase text-[30px] sm:text-[38px] md:text-[44px] leading-[1.1] tracking-tight">
             {title}
           </h2>
@@ -83,7 +83,7 @@ export default function MediaTextSection({
             ))}
             {listIntro && <p className="font-Matangi-Bold">{listIntro}</p>}
             {list && (
-              <ul className="space-y-3">
+              <ul className="space-y-3 max-xl:inline-block max-xl:text-left">
                 {list.map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <svg

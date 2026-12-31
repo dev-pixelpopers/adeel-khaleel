@@ -98,7 +98,7 @@ export default function OrthopedicCareSection() {
     return (
         <section ref={sectionRef} className="w-full bg-white py-20 min-[900px]:py-30 px-6 md:px-12 select-none overflow-x-hidden">
 
-            <div className="w-full text-center md:mb-55 flex flex-col items-center justify-center">
+            <div className="w-full text-center md:mb-30 flex flex-col items-center justify-center">
                 <div ref={headingRef} className="flex flex-col items-center justify-center text-[#545454] font-Adorage uppercase tracking-tight">
                     <h2 className="text-2xl 2xs:text-[28px] xs:text-[32px] min-[500px]:text-[42px] sm:text-[45px] md:text-[60px] min-[900px]:text-[77px] lg:text-[82px] fluid:text-[5.125rem] font-normal leading-[0.95]">
                         Specialized Orthopedic Care for

@@ -115,7 +115,7 @@ export default function MeetTheTeamSection() {
             </div>
           </div>
 
-          <div ref={spotlightTextRef} className="w-full xl:w-3/5">
+          <div ref={spotlightTextRef} className="w-full xl:w-3/5 max-xl:text-center">
             <h2 className="text-[#545454] font-Adorage uppercase text-[30px] sm:text-[38px] leading-tight">
               Meet Dr. Adeel Khaleel
             </h2>
@@ -130,7 +130,7 @@ export default function MeetTheTeamSection() {
             <h3 className="mt-8 text-[#545454] font-Adorage uppercase text-[22px] sm:text-[26px] leading-tight">
               Spine Surgeon Credentials
             </h3>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-3 max-xl:inline-block max-xl:text-left">
               {credentials.map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <svg
@@ -154,7 +154,7 @@ export default function MeetTheTeamSection() {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center max-xl:justify-center gap-4">
               {affiliations.map((logo) => (
                 <div key={logo.alt} className="h-10 flex items-center">
                   <img
